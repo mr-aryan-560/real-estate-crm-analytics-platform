@@ -1,0 +1,315 @@
+%% Real Estate CRM — Entity Relationship Diagram (Version 1 / frozen scope)
+%% Portfolio: Antara, Avirat, Dream Homes 2 (Balaghat MP); Singar City (Raipur CG)
+%% Lookup (lkp_*) tables omitted for clarity; every *_id picklist column FKs to its lookup.
+erDiagram
+    business_unit  ||--o{ project            : "has"
+    city           ||--o{ project            : "located_in"
+    project        ||--o{ tower_phase        : "has"
+    project        ||--o{ unit               : "contains"
+    tower_phase    ||--o{ unit               : "groups"
+    project        ||--o{ campaign           : "promotes"
+    campaign       ||--o{ ad_spend_daily     : "spends"
+    project        ||--o{ ad_spend_daily     : "for"
+    team           ||--o{ agent              : "staffs"
+    project        ||--o{ agent              : "assigned"
+    project        ||--o{ lead               : "generates"
+    campaign       ||--o{ lead               : "sources"
+    channel_partner||--o{ lead               : "refers"
+    agent          ||--o{ lead               : "owns"
+    lead           ||--o{ lead_activity      : "logs"
+    lead           ||--o{ lead_stage_history : "moves_through"
+    lead           ||--o{ follow_up          : "scheduled"
+    lead           ||--o{ call_log           : "dialed"
+    lead           ||--o{ site_visit         : "visits"
+    project        ||--o{ site_visit         : "hosts"
+    agent          ||--o{ site_visit         : "conducts"
+    channel_partner||--o{ site_visit         : "brings"
+    lead           ||--o{ reservation        : "reserves"
+    unit           ||--o{ reservation        : "held_by"
+    customer       ||--o{ reservation        : "by"
+    lead           ||--o{ booking            : "converts"
+    customer       ||--o{ booking            : "places"
+    unit           ||--o{ booking            : "sold_as"
+    project        ||--o{ booking            : "for"
+    agent          ||--o{ booking            : "closes"
+    channel_partner||--o{ booking            : "credited"
+    reservation    ||--o{ booking            : "converted_to"
+    lead           ||--o{ customer           : "becomes"
+    booking        ||--o{ payment_schedule   : "schedules"
+    booking        ||--o{ collection_ledger  : "ledger"
+    payment_schedule||--o{ collection_ledger : "settles"
+    booking        ||--o{ legal_registration : "tracks"
+    booking        ||--o{ incentive_payout   : "earns"
+    employee       ||--o{ incentive_payout   : "receives"
+    incentive_plan ||--o{ incentive_payout   : "governs"
+    agent          ||--o{ employee           : "is"
+    employee       ||--o{ employee           : "manages"
+    project        ||--o{ construction_milestone : "builds"
+    tower_phase    ||--o{ construction_milestone : "phase"
+    customer       ||--o{ support_ticket     : "raises"
+    project        ||--o{ support_ticket     : "about"
+    channel_partner||--o{ cp_engagement      : "engaged"
+    agent          ||--o{ cp_engagement      : "by"
+    project        ||--o{ target             : "set_for"
+    agent          ||--o{ target             : "owns"
+    customer       ||--o{ document           : "owns_docs"
+    booking        ||--o{ document           : "has_docs"
+
+    business_unit {
+        bigint business_unit_id PK
+        varchar bu_code UK
+        varchar bu_name
+        smallint bu_type_id FK
+    }
+    city {
+        bigint city_id PK
+        varchar city_name
+        varchar state
+    }
+    project {
+        bigint project_id PK
+        varchar project_code UK
+        varchar project_name
+        bigint business_unit_id FK
+        bigint city_id FK
+        smallint stage_id FK
+        int total_units
+    }
+    tower_phase {
+        bigint tower_id PK
+        bigint project_id FK
+        varchar tower_code
+        smallint total_floors
+    }
+    unit {
+        bigint unit_id PK
+        varchar unit_code UK
+        bigint project_id FK
+        bigint tower_id FK
+        smallint config_id FK
+        numeric total_price
+        smallint status_id FK
+    }
+    team {
+        bigint team_id PK
+        varchar team_name
+        bigint project_id FK
+    }
+    agent {
+        bigint agent_id PK
+        varchar agent_code UK
+        varchar full_name
+        smallint role_id FK
+        bigint team_id FK
+        bigint project_id FK
+    }
+    channel_partner {
+        bigint cp_id PK
+        varchar cp_code UK
+        varchar cp_name
+        smallint tier_id FK
+        bigint relationship_mgr_id FK
+        smallint status_id FK
+    }
+    campaign {
+        bigint campaign_id PK
+        varchar campaign_code UK
+        bigint project_id FK
+        smallint platform_id FK
+        numeric budget
+    }
+    ad_spend_daily {
+        bigint spend_id PK
+        bigint campaign_id FK
+        bigint project_id FK
+        date spend_date
+        numeric spend
+        int leads_generated
+    }
+    lead {
+        bigint lead_id PK
+        varchar lead_code UK
+        timestamptz lead_dt
+        bigint project_id FK
+        varchar phone
+        smallint source_id FK
+        bigint campaign_id FK
+        bigint cp_id FK
+        smallint stage_id FK
+        smallint status_id FK
+        bigint assigned_agent_id FK
+    }
+    lead_stage_history {
+        bigint history_id PK
+        bigint lead_id FK
+        smallint from_stage_id FK
+        smallint to_stage_id FK
+        timestamptz changed_at
+    }
+    lead_activity {
+        bigint activity_id PK
+        bigint lead_id FK
+        bigint agent_id FK
+        smallint activity_type_id FK
+        smallint outcome_id FK
+        timestamptz activity_dt
+    }
+    follow_up {
+        bigint follow_up_id PK
+        bigint lead_id FK
+        bigint agent_id FK
+        smallint mode_id FK
+        timestamptz scheduled_dt
+        smallint status_id FK
+    }
+    call_log {
+        bigint call_id PK
+        bigint lead_id FK
+        bigint agent_id FK
+        smallint call_type_id FK
+        int duration_sec
+        smallint disposition_id FK
+    }
+    site_visit {
+        bigint site_visit_id PK
+        varchar sv_code UK
+        bigint lead_id FK
+        bigint project_id FK
+        date scheduled_date
+        smallint status_id FK
+        bigint host_agent_id FK
+    }
+    reservation {
+        bigint reservation_id PK
+        varchar reservation_code UK
+        bigint unit_id FK
+        bigint lead_id FK
+        bigint customer_id FK
+        smallint status_id FK
+        numeric token_amount
+        bigint converted_booking_id FK
+    }
+    customer {
+        bigint customer_id PK
+        varchar customer_code UK
+        varchar full_name
+        varchar phone
+        smallint category_id FK
+        smallint kyc_status_id FK
+        bigint source_lead_id FK
+    }
+    booking {
+        bigint booking_id PK
+        varchar booking_code UK
+        bigint lead_id FK
+        bigint customer_id FK
+        bigint unit_id FK
+        bigint project_id FK
+        date booking_date
+        numeric agreement_value
+        bigint sales_agent_id FK
+        bigint cp_id FK
+        smallint status_id FK
+    }
+    payment_schedule {
+        bigint payment_id PK
+        bigint booking_id FK
+        varchar milestone_name
+        date due_date
+        numeric due_amount
+        numeric received_amount
+        smallint status_id FK
+    }
+    collection_ledger {
+        bigint ledger_id PK
+        varchar ledger_code UK
+        bigint booking_id FK
+        bigint payment_id FK
+        smallint entry_type_id FK
+        numeric amount
+    }
+    legal_registration {
+        bigint legal_id PK
+        bigint booking_id FK
+        smallint stage_id FK
+        smallint status_id FK
+        varchar registration_no
+        date registration_date
+    }
+    incentive_plan {
+        bigint plan_id PK
+        varchar plan_code UK
+        smallint incentive_type_id FK
+        numeric rate_value
+    }
+    incentive_payout {
+        bigint payout_id PK
+        bigint employee_id FK
+        bigint agent_id FK
+        bigint booking_id FK
+        bigint plan_id FK
+        char period_month
+        numeric computed_amount
+        smallint status_id FK
+    }
+    employee {
+        bigint employee_id PK
+        varchar employee_code UK
+        varchar full_name
+        smallint department_id FK
+        bigint agent_id FK
+        bigint manager_emp_id FK
+    }
+    construction_milestone {
+        bigint milestone_id PK
+        bigint project_id FK
+        bigint tower_id FK
+        varchar milestone_name
+        numeric pct_complete
+        smallint status_id FK
+    }
+    support_ticket {
+        bigint ticket_id PK
+        varchar ticket_code UK
+        bigint customer_id FK
+        bigint project_id FK
+        smallint category_id FK
+        smallint status_id FK
+    }
+    cp_engagement {
+        bigint engagement_id PK
+        bigint cp_id FK
+        bigint agent_id FK
+        timestamptz engagement_dt
+        varchar engagement_type
+    }
+    whatsapp_activity {
+        bigint wa_id PK
+        bigint lead_id FK
+        bigint customer_id FK
+        bigint project_id FK
+        smallint msg_type_id FK
+        smallint status_id FK
+    }
+    target {
+        bigint target_id PK
+        bigint project_id FK
+        bigint agent_id FK
+        char period_month
+        smallint metric_id FK
+        numeric target_value
+    }
+    document {
+        bigint document_id PK
+        varchar doc_code UK
+        varchar entity_type
+        bigint entity_id
+        smallint doc_type_id FK
+        smallint status_id FK
+    }
+    project_finance {
+        bigint finance_id PK
+        bigint project_id FK
+        char period_month
+        numeric revenue_recognized
+    }

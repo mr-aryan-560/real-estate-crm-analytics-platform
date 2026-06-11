@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EstateCRM — Clickable Prototype</title>
+<style>
+  html,body,#root{height:100%;margin:0}
+  body{font-family:Inter,Roboto,Helvetica,Arial,sans-serif}
+  *{box-sizing:border-box}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-thumb{background:#3a4658;border-radius:6px}
+</style>
+<script crossorigin src="https://unpkg.com/react@18.2.0/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.2.0/umd/react-dom.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/@mui/material@5.15.20/umd/material-ui.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
+</head>
+<body>
+<div id="root" style="display:flex;align-items:center;justify-content:center;height:100%;color:#8aa">Loading prototype…</div>
+<script type="text/babel" data-presets="react">
+const { ThemeProvider, createTheme, CssBaseline, Box, Stack, Typography, Drawer, List,
+  ListItemButton, ListItemIcon, ListItemText, AppBar, Toolbar, IconButton, Card, CardContent,
+  Grid, Table, TableHead, TableBody, TableRow, TableCell, Chip, Button, TextField, MenuItem,
+  Tabs, Tab, Avatar, Divider, LinearProgress, Stepper, Step, StepLabel, Dialog, DialogTitle,
+  DialogContent, DialogActions, Snackbar, Alert, InputAdornment, Tooltip, Paper, Breadcrumbs,
+  Link } = MaterialUI;
+const { useState, useMemo } = React;
+
+/* ---------------- ICONS (inline SVG, line style) ---------------- */
+const PATHS = {
+  chart:'<line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="9"/><line x1="18" y1="20" x2="18" y2="5"/>',
+  users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/>',
+  user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  pin:'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/>',
+  file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>',
+  building:'<rect x="4" y="3" width="16" height="18" rx="1"/><line x1="9" y1="7" x2="9" y2="7.1"/><line x1="15" y1="7" x2="15" y2="7.1"/><line x1="9" y1="12" x2="9" y2="12.1"/><line x1="15" y1="12" x2="15" y2="12.1"/><line x1="10" y1="21" x2="14" y2="21"/>',
+  wallet:'<rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><circle cx="17" cy="14.5" r="1.4"/>',
+  search:'<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+  bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
+  plus:'<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+  check:'<polyline points="20 6 9 17 4 12"/>',
+  chev:'<polyline points="9 18 15 12 9 6"/>',
+  back:'<polyline points="15 18 9 12 15 6"/>',
+  sun:'<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4" y1="4" x2="5.5" y2="5.5"/><line x1="18.5" y1="18.5" x2="20" y2="20"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4" y1="20" x2="5.5" y2="18.5"/><line x1="18.5" y1="5.5" x2="20" y2="4"/>',
+  moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/>',
+  trendUp:'<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>',
+  trendDn:'<polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/>',
+  phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2 4.1 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7A2 2 0 0 1 22 16.9z"/>',
+  whatsapp:'<path d="M3 21l1.6-5A8 8 0 1 1 8 19.5z"/>',
+  edit:'<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/>',
+  download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>'
+};
+function Icon({name, size=20, color="currentColor", sw=1.9}){
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color}
+    strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round"
+    dangerouslySetInnerHTML={{__html: PATHS[name]||""}} />;
+}
+
+/* ---------------- THEME ---------------- */
+function getTheme(mode){
+  const dark = mode==='dark';
+  return createTheme({
+    palette:{
+      mode,
+      primary:{ main: dark? '#3E6DA3':'#15314B' },
+      secondary:{ main: dark? '#D9B45F':'#C8A24C' },
+      success:{ main: dark? '#34C792':'#1F9D6B' },
+      warning:{ main: dark? '#E7B85A':'#E0A52E' },
+      error:{ main: dark? '#F0626C':'#DC3A45' },
+      info:{ main: dark? '#5AA0E6':'#2E6FB7' },
+      background:{ default: dark? '#0E1620':'#F5F7FB', paper: dark? '#18222F':'#FFFFFF' },
+      divider: dark? '#2A3848':'#E3E8EF',
+      text:{ primary: dark? '#E7ECF3':'#16202C', secondary: dark? '#93A1B5':'#64748B' }
+    },
+    shape:{ borderRadius:12 },
+    typography:{ fontFamily:'Inter, Roboto, Helvetica, Arial, sans-serif',
+      h5:{ fontWeight:800 }, h4:{ fontWeight:800 }, subtitle1:{ fontWeight:700 },
+      button:{ textTransform:'none', fontWeight:700 } },
+    components:{
+      MuiCard:{ styleOverrides:{ root:{ borderRadius:14, border:`1px solid ${dark?'#2A3848':'#E3E8EF'}`,
+        boxShadow: dark? '0 2px 10px rgba(0,0,0,.35)':'0 2px 10px rgba(11,27,51,.08)' } } },
+      MuiPaper:{ styleOverrides:{ root:{ backgroundImage:'none' } } },
+      MuiTableCell:{ styleOverrides:{ head:{ fontSize:11, fontWeight:800, letterSpacing:.6,
+        textTransform:'uppercase', color: dark?'#93A1B5':'#64748B' } } }
+    }
+  });
+}
+
+/* ---------------- SAMPLE DATA ---------------- */
+const STAGE_COLOR = { 'New':'default','Contacted':'info','Qualified':'info','Site Visit':'warning',
+  'Negotiation':'warning','Booked':'success','Lost':'error' };
+const STATUS_COLOR = { 'Open':'info','Won':'success','Lost':'error','Available':'info','Hold':'warning',
+  'Booked':'secondary','Sold':'success','Received':'success','Due':'info','Partial':'warning','Overdue':'error',
+  'Reserved':'warning','Token Paid':'secondary','Verified':'success','Pending':'warning' };
+
+const LEADS = [
+  { code:'L-10245', name:'Rahul Patel', initials:'RP', phone:'98•••• 4521', email:'rahul.p@email.com',
+    project:'Antara', source:'Meta Ads', stage:'Qualified', status:'Open', score:72, agent:'Ramesh M.',
+    city:'Balaghat', budget:'Rs 28–45 L', config:'2 BHK' },
+  { code:'L-10246', name:'Sneha Shah', initials:'SS', phone:'97•••• 8830', email:'sneha.s@email.com',
+    project:'Avirat', source:'Google', stage:'Site Visit', status:'Open', score:64, agent:'Suresh K.',
+    city:'Balaghat', budget:'Rs 30–50 L', config:'3 BHK' },
+  { code:'L-10251', name:'Amit Verma', initials:'AV', phone:'96•••• 1192', email:'amit.v@email.com',
+    project:'Dream Homes 2', source:'Channel Partner', stage:'Booked', status:'Won', score:88, agent:'Priya D.',
+    city:'Balaghat', budget:'Rs 45–60 L', config:'3 BHK' },
+  { code:'L-10260', name:'Pooja Mehta', initials:'PM', phone:'99•••• 7741', email:'pooja.m@email.com',
+    project:'Singar City', source:'Walk-in', stage:'Negotiation', status:'Open', score:70, agent:'Anil V.',
+    city:'Raipur', budget:'Rs 18–30 L', config:'Plot' },
+  { code:'L-10262', name:'Karan Joshi', initials:'KJ', phone:'95•••• 5567', email:'karan.j@email.com',
+    project:'Antara', source:'Meta Ads', stage:'New', status:'Open', score:40, agent:'Ramesh M.',
+    city:'Balaghat', budget:'Rs 25–40 L', config:'2 BHK' },
+  { code:'L-10268', name:'Divya Nair', initials:'DN', phone:'90•••• 2231', email:'divya.n@email.com',
+    project:'Avirat', source:'Referral', stage:'Contacted', status:'Open', score:55, agent:'Suresh K.',
+    city:'Balaghat', budget:'Rs 35–55 L', config:'3 BHK' },
+  { code:'L-10271', name:'Vikram Soni', initials:'VS', phone:'98•••• 9090', email:'vikram.s@email.com',
+    project:'Antara', source:'Google', stage:'Site Visit', status:'Open', score:61, agent:'Priya D.',
+    city:'Balaghat', budget:'Rs 28–42 L', config:'2 BHK' }
+];
+const UNITS = [
+  { code:'ANT-A-1203', project:'Antara', config:'2 BHK', area:'645 sqft', floor:12, price:4650000, status:'Available' },
+  { code:'ANT-A-1106', project:'Antara', config:'2 BHK', area:'640 sqft', floor:11, price:4520000, status:'Available' },
+  { code:'ANT-B-0902', project:'Antara', config:'3 BHK', area:'1180 sqft', floor:9, price:7200000, status:'Available' }
+];
+const COLLECTIONS = [
+  { pay:'PM-40231', booking:'B-3012', customer:'Sneha Sharma', milestone:'Slab Stage', due:'30 Jul', amt:1840000, recd:0, status:'Due' },
+  { pay:'PM-40198', booking:'B-3007', customer:'Amit Verma', milestone:'Agreement', due:'25 May', amt:920000, recd:920000, status:'Received' },
+  { pay:'PM-40150', booking:'B-3004', customer:'Pooja Mehta', milestone:'On Booking', due:'02 Apr', amt:460000, recd:200000, status:'Partial' },
+  { pay:'PM-40121', booking:'B-3001', customer:'Karan Joshi', milestone:'Slab Stage', due:'12 May', amt:1600000, recd:0, status:'Overdue' },
+  { pay:'PM-40099', booking:'B-2998', customer:'Divya Nair', milestone:'Possession', due:'15 Dec', amt:1380000, recd:0, status:'Due' }
+];
+const TIMELINE = [
+  { icon:'check', color:'success', text:'Site visit completed — interested in A-1203', time:'Today 11:20' },
+  { icon:'phone', color:'info', text:'Call connected · 4m 12s · positive', time:'Yesterday 16:05' },
+  { icon:'whatsapp', color:'success', text:'WhatsApp: brochure delivered & read', time:'Yesterday 10:00' },
+  { icon:'clock', color:'warning', text:'Follow-up scheduled for tomorrow 11 AM', time:'2 days ago' },
+  { icon:'users', color:'info', text:'Lead assigned to Ramesh M.', time:'2 days ago' }
+];
+const NAV = [
+  ['Dashboard','chart'], ['Leads','users'], ['Lead Detail','user'], ['Site Visit','pin'],
+  ['Reservation','clock'], ['Booking','file'], ['Customer 360','building'], ['Collections','wallet']
+];
+const inr = n => 'Rs ' + n.toLocaleString('en-IN');
+
+/* ---------------- SHARED UI ---------------- */
+function StatusChip({label}){
+  const c = STAGE_COLOR[label] || STATUS_COLOR[label] || 'default';
+  return <Chip size="small" label={label} color={c==='default'?'default':c}
+    variant={c==='default'?'outlined':'filled'}
+    sx={{ fontWeight:700, ...(c!=='default' && { bgcolor:`${c}.main`, color:'#fff' }) }} />;
+}
+function KpiCard({icon,label,value,delta,good,color='primary'}){
+  return (
+    <Card>
+      <CardContent sx={{ p:2.2 }}>
+        <Stack direction="row" justifyContent="space-between" alignItems="flex-start">
+          <Box sx={{ position:'relative', width:42, height:42 }}>
+            <Box sx={{ position:'absolute', inset:0, borderRadius:2.5, bgcolor:`${color}.main`, opacity:.16 }}/>
+            <Box sx={{ position:'absolute', inset:0, display:'grid', placeItems:'center' }}>
+              <Icon name={icon} size={22} color={`var(--mui-${color})`}/></Box>
+          </Box>
+          {delta && <Stack direction="row" spacing={.5} alignItems="center"
+            sx={{ color: good?'success.main':'error.main' }}>
+            <Icon name={good?'trendUp':'trendDn'} size={15}/>
+            <Typography variant="caption" sx={{fontWeight:800}}>{delta}</Typography></Stack>}
+        </Stack>
+        <Typography variant="overline" color="text.secondary" sx={{fontWeight:800,display:'block',mt:1}}>{label}</Typography>
+        <Typography variant="h4" sx={{fontWeight:800}}>{value}</Typography>
+      </CardContent>
+    </Card>
+  );
+}
+function Section({title, action, children}){
+  return <Card><CardContent sx={{p:2.4}}>
+    <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1.5}>
+      <Typography variant="subtitle1">{title}</Typography>{action}</Stack>
+    {children}</CardContent></Card>;
+}
+function Bar({frac,color='primary'}){
+  return <Box sx={{height:9,borderRadius:5,bgcolor:'action.hover',position:'relative'}}>
+    <Box sx={{position:'absolute',inset:0,width:`${frac*100}%`,bgcolor:color+'.main',borderRadius:5}}/></Box>;
+}
+
+/* ---------------- SCREENS ---------------- */
+function Dashboard({go}){
+  const funnel = [['Leads',520,1,'primary'],['Qualified',180,.62,'info'],['Site Visits',67,.40,'secondary'],
+    ['Negotiation',32,.22,'warning'],['Booked',18,.12,'success']];
+  const proj = [['Antara',.8,'Rs 3.1 Cr'],['Avirat',.6,'Rs 2.2 Cr'],['Dream Homes 2',.35,'Rs 1.3 Cr'],['Singar City',.5,'Rs 1.3 Cr']];
+  const board = [['Ramesh M.','RM',6,'Rs 2.6 Cr',.92,'success'],['Suresh K.','SK',4,'Rs 1.8 Cr',.74,'success'],
+    ['Priya D.','PD',3,'Rs 1.3 Cr',.58,'warning'],['Anil V.','AV',2,'Rs 0.9 Cr',.40,'error']];
+  return <Box>
+    <Grid container spacing={2} mb={2}>
+      <Grid item xs={12} sm={6} md={3}><KpiCard icon="users" color="info" label="TOTAL LEADS" value="520" delta="+8%" good/></Grid>
+      <Grid item xs={12} sm={6} md={3}><KpiCard icon="file" color="secondary" label="NET BOOKINGS" value="18" delta="-18%"/></Grid>
+      <Grid item xs={12} sm={6} md={3}><KpiCard icon="wallet" color="success" label="BOOKING VALUE" value="Rs 7.9 Cr" delta="+12%" good/></Grid>
+      <Grid item xs={12} sm={6} md={3}><KpiCard icon="chart" color="error" label="COLLECTION %" value="78%" delta="-12%"/></Grid>
+    </Grid>
+    <Grid container spacing={2}>
+      <Grid item xs={12} md={6}><Section title="Sales Funnel">
+        <Stack spacing={1.6}>{funnel.map(([l,v,f,c])=>
+          <Stack key={l} direction="row" alignItems="center" spacing={1.5}>
+            <Typography variant="body2" color="text.secondary" sx={{width:96}}>{l}</Typography>
+            <Box sx={{flex:1}}><Bar frac={f} color={c}/></Box>
+            <Typography variant="body2" sx={{fontWeight:800,width:36,textAlign:'right'}}>{v}</Typography>
+          </Stack>)}</Stack></Section></Grid>
+      <Grid item xs={12} md={6}><Section title="Bookings by Project">
+        <Stack spacing={1.8}>{proj.map(([l,f,v])=>
+          <Stack key={l} direction="row" alignItems="center" spacing={1.5}>
+            <Typography variant="body2" color="text.secondary" sx={{width:120}}>{l}</Typography>
+            <Box sx={{flex:1}}><Bar frac={f} color="info"/></Box>
+            <Typography variant="body2" sx={{fontWeight:800,width:84,textAlign:'right'}}>{v}</Typography>
+          </Stack>)}</Stack></Section></Grid>
+      <Grid item xs={12}><Section title="Agent Leaderboard" action={<Button size="small" onClick={()=>go('Leads')}>View leads</Button>}>
+        <Table size="small"><TableHead><TableRow>
+          <TableCell>Agent</TableCell><TableCell align="right">Bookings</TableCell>
+          <TableCell align="right">Value</TableCell><TableCell sx={{width:180}}>Target</TableCell></TableRow></TableHead>
+          <TableBody>{board.map(([n,ini,b,v,f,c])=>
+            <TableRow key={n} hover>
+              <TableCell><Stack direction="row" spacing={1.2} alignItems="center">
+                <Avatar sx={{width:28,height:28,fontSize:12,bgcolor:'secondary.main'}}>{ini}</Avatar>
+                <Typography variant="body2" sx={{fontWeight:700}}>{n}</Typography></Stack></TableCell>
+              <TableCell align="right">{b}</TableCell>
+              <TableCell align="right" sx={{fontWeight:700}}>{v}</TableCell>
+              <TableCell><Bar frac={f} color={c}/></TableCell>
+            </TableRow>)}</TableBody></Table></Section></Grid>
+    </Grid>
+  </Box>;
+}
+
+function Leads({go}){
+  const [q,setQ]=useState(''); const [stage,setStage]=useState('All'); const [proj,setProj]=useState('All');
+  const rows = LEADS.filter(l =>
+    (q==='' || l.name.toLowerCase().includes(q.toLowerCase()) || l.code.toLowerCase().includes(q.toLowerCase())) &&
+    (stage==='All'||l.stage===stage) && (proj==='All'||l.project===proj));
+  const kpis=[['users','info','TOTAL LEADS','520','+8%',true],['check','info','QUALIFIED','180','34.6%',true],
+    ['pin','secondary','SITE VISITS','67','',true],['file','success','NET BOOKINGS','18','3.5%',true]];
+  return <Box>
+    <Grid container spacing={2} mb={2}>{kpis.map((k,i)=>
+      <Grid item xs={6} md={3} key={i}><KpiCard icon={k[0]} color={k[1]} label={k[2]} value={k[3]} delta={k[4]||null} good={k[5]}/></Grid>)}</Grid>
+    <Card><CardContent sx={{p:2.4}}>
+      <Stack direction={{xs:'column',sm:'row'}} spacing={1.5} mb={2}>
+        <TextField size="small" placeholder="Search name or code…" value={q} onChange={e=>setQ(e.target.value)}
+          InputProps={{ startAdornment:<InputAdornment position="start"><Icon name="search" size={18}/></InputAdornment> }} sx={{minWidth:240}}/>
+        <TextField select size="small" label="Stage" value={stage} onChange={e=>setStage(e.target.value)} sx={{minWidth:150}}>
+          {['All','New','Contacted','Qualified','Site Visit','Negotiation','Booked'].map(s=><MenuItem key={s} value={s}>{s}</MenuItem>)}</TextField>
+        <TextField select size="small" label="Project" value={proj} onChange={e=>setProj(e.target.value)} sx={{minWidth:160}}>
+          {['All','Antara','Avirat','Dream Homes 2','Singar City'].map(s=><MenuItem key={s} value={s}>{s}</MenuItem>)}</TextField>
+        <Box flex={1}/>
+        <Button variant="contained" startIcon={<Icon name="plus" size={18} color="#fff"/>}>New Lead</Button>
+      </Stack>
+      <Table size="small"><TableHead><TableRow>
+        <TableCell>Lead Code</TableCell><TableCell>Name</TableCell><TableCell>Phone</TableCell>
+        <TableCell>Project</TableCell><TableCell>Source</TableCell><TableCell>Stage</TableCell>
+        <TableCell>Status</TableCell><TableCell align="right">Action</TableCell></TableRow></TableHead>
+        <TableBody>{rows.map(l=>
+          <TableRow key={l.code} hover sx={{cursor:'pointer'}} onClick={()=>go('Lead Detail',l)}>
+            <TableCell sx={{fontWeight:700}}>{l.code}</TableCell>
+            <TableCell><Stack direction="row" spacing={1.2} alignItems="center">
+              <Avatar sx={{width:28,height:28,fontSize:12,bgcolor:'primary.main'}}>{l.initials}</Avatar>{l.name}</Stack></TableCell>
+            <TableCell>{l.phone}</TableCell><TableCell>{l.project}</TableCell><TableCell>{l.source}</TableCell>
+            <TableCell><StatusChip label={l.stage}/></TableCell>
+            <TableCell><StatusChip label={l.status}/></TableCell>
+            <TableCell align="right"><Button size="small" onClick={e=>{e.stopPropagation();go('Lead Detail',l);}}>Open</Button></TableCell>
+          </TableRow>)}</TableBody></Table>
+      {rows.length===0 && <Typography color="text.secondary" sx={{p:3,textAlign:'center'}}>No leads match the filter.</Typography>}
+    </CardContent></Card>
+  </Box>;
+}
+
+function LeadDetail({lead,go}){
+  const l = lead || LEADS[0]; const [tab,setTab]=useState(0);
+  const info=[['Phone',l.phone],['Email',l.email],['City',l.city],['Budget',l.budget],
+    ['Config',l.config],['Source',l.source],['Assigned',l.agent]];
+  return <Box>
+    <Card sx={{mb:2}}><CardContent sx={{p:2.4}}>
+      <Stack direction={{xs:'column',md:'row'}} justifyContent="space-between" spacing={2}>
+        <Stack direction="row" spacing={2} alignItems="center">
+          <Avatar sx={{width:52,height:52,bgcolor:'secondary.main',fontWeight:800}}>{l.initials}</Avatar>
+          <Box><Typography variant="h5">{l.name}</Typography>
+            <Typography variant="body2" color="text.secondary">{l.code} · {l.project} · {l.source}</Typography>
+            <Stack direction="row" spacing={1} mt={1}><StatusChip label={l.stage}/><Chip size="small" color="warning" label="Warm" sx={{fontWeight:700}}/></Stack></Box>
+        </Stack>
+        <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap">
+          <Button variant="text" startIcon={<Icon name="edit" size={16}/>}>Edit</Button>
+          <Button variant="outlined" startIcon={<Icon name="pin" size={16}/>} onClick={()=>go('Site Visit',l)}>Site Visit</Button>
+          <Button variant="contained" color="success" startIcon={<Icon name="check" size={16} color="#fff"/>} onClick={()=>go('Reservation',l)}>Convert ▸ Reserve</Button>
+        </Stack>
+      </Stack></CardContent></Card>
+    <Grid container spacing={2}>
+      <Grid item xs={12} md={4}><Section title="Lead Information">
+        <Stack divider={<Divider/>} spacing={1.3}>{info.map(([k,v])=>
+          <Box key={k}><Typography variant="overline" color="text.secondary" sx={{fontWeight:800}}>{k}</Typography>
+            <Typography variant="body2" sx={{fontWeight:600}}>{v}</Typography></Box>)}</Stack>
+        <Box mt={2}><Typography variant="overline" color="text.secondary" sx={{fontWeight:800}}>Lead Score</Typography>
+          <Stack direction="row" alignItems="center" spacing={1}>
+            <Box flex={1}><LinearProgress variant="determinate" value={l.score} color="success" sx={{height:9,borderRadius:5}}/></Box>
+            <Typography variant="caption" sx={{fontWeight:800,color:'success.main'}}>{l.score}/100 · Hot</Typography></Stack></Box>
+      </Section></Grid>
+      <Grid item xs={12} md={8}><Section title="Activity Timeline">
+        <Tabs value={tab} onChange={(e,v)=>setTab(v)} sx={{mb:2,minHeight:36}}>
+          {['Activities','Follow-ups','Site Visits','WhatsApp','Documents'].map(t=><Tab key={t} label={t} sx={{minHeight:36,py:0}}/>)}</Tabs>
+        <Stack spacing={0}>{TIMELINE.map((e,i)=>
+          <Stack key={i} direction="row" spacing={1.5}>
+            <Stack alignItems="center"><Box sx={{width:30,height:30,borderRadius:'50%',display:'grid',placeItems:'center',
+              bgcolor:theme=>theme.palette[e.color].main+'22'}}><Icon name={e.icon} size={16} color={`var(--mui-${e.color})`}/></Box>
+              {i<TIMELINE.length-1 && <Box sx={{width:2,flex:1,bgcolor:'divider',my:.5}}/>}</Stack>
+            <Box pb={2}><Typography variant="body2" sx={{fontWeight:600}}>{e.text}</Typography>
+              <Typography variant="caption" color="text.secondary">{e.time}</Typography></Box>
+          </Stack>)}</Stack>
+        <Stack direction="row" spacing={1} mt={1}>
+          <TextField size="small" fullWidth placeholder="Log an activity or note…"/>
+          <Button variant="contained" startIcon={<Icon name="plus" size={16} color="#fff"/>}>Add</Button></Stack>
+      </Section></Grid>
+    </Grid>
+  </Box>;
+}
+
+function SiteVisit({lead,go}){
+  const l=lead||LEADS[0]; const [done,setDone]=useState(false);
+  return <Box maxWidth={760}>
+    <Card><CardContent sx={{p:3}}>
+      <Typography variant="subtitle1" mb={2}>Schedule Site Visit · {l.name}</Typography>
+      <Grid container spacing={2}>
+        <Grid item xs={12} sm={6}><TextField fullWidth size="small" label="Lead" value={l.name+' ('+l.code+')'} InputProps={{readOnly:true}}/></Grid>
+        <Grid item xs={12} sm={6}><TextField select fullWidth size="small" label="Project" defaultValue={l.project}>
+          {['Antara','Avirat','Dream Homes 2','Singar City'].map(p=><MenuItem key={p} value={p}>{p}</MenuItem>)}</TextField></Grid>
+        <Grid item xs={12} sm={6}><TextField fullWidth size="small" label="Scheduled date" type="date" defaultValue="2026-06-14" InputLabelProps={{shrink:true}}/></Grid>
+        <Grid item xs={12} sm={6}><TextField select fullWidth size="small" label="Host agent" defaultValue="Ramesh M.">
+          {['Ramesh M.','Suresh K.','Priya D.','Anil V.'].map(a=><MenuItem key={a} value={a}>{a}</MenuItem>)}</TextField></Grid>
+        <Grid item xs={12}><TextField fullWidth size="small" label="Notes" placeholder="e.g. interested in 2 BHK, east facing" multiline rows={2}/></Grid>
+      </Grid>
+      <Stack direction="row" spacing={1} mt={3} justifyContent="space-between" alignItems="center">
+        <Box>{done && <Chip color="success" icon={<Box sx={{ml:1,display:'flex'}}><Icon name="check" size={16} color="#fff"/></Box>} label="Site visit marked completed" sx={{fontWeight:700}}/>}</Box>
+        <Stack direction="row" spacing={1}>
+          <Button variant="outlined" onClick={()=>setDone(true)}>Mark Completed</Button>
+          <Button variant="contained" color="success" onClick={()=>go('Reservation',l)}>Proceed to Reserve ▸</Button></Stack>
+      </Stack>
+    </CardContent></Card>
+  </Box>;
+}
+
+function Reservation({lead,go}){
+  const l=lead||LEADS[0]; const [unit,setUnit]=useState(UNITS[0].code);
+  const u=UNITS.find(x=>x.code===unit);
+  return <Box maxWidth={900}>
+    <Grid container spacing={2}>
+      <Grid item xs={12} md={7}><Card><CardContent sx={{p:3}}>
+        <Typography variant="subtitle1" mb={2}>Reserve a Unit · {l.name}</Typography>
+        <Grid container spacing={2}>
+          <Grid item xs={12} sm={6}><TextField select fullWidth size="small" label="Unit (Available)" value={unit} onChange={e=>setUnit(e.target.value)}>
+            {UNITS.map(x=><MenuItem key={x.code} value={x.code}>{x.code} · {x.config}</MenuItem>)}</TextField></Grid>
+          <Grid item xs={12} sm={6}><TextField fullWidth size="small" label="Token amount" defaultValue="Rs 50,000"/></Grid>
+          <Grid item xs={12} sm={6}><TextField fullWidth size="small" label="Expiry" type="date" defaultValue="2026-06-21" InputLabelProps={{shrink:true}}/></Grid>
+          <Grid item xs={12} sm={6}><TextField select fullWidth size="small" label="Status" defaultValue="Token Paid">
+            {['EOI','Reserved','Token Paid'].map(s=><MenuItem key={s} value={s}>{s}</MenuItem>)}</TextField></Grid>
+        </Grid>
+        <Stack direction="row" spacing={1} mt={3} justifyContent="flex-end">
+          <Button variant="outlined">Save Hold</Button>
+          <Button variant="contained" color="success" onClick={()=>go('Booking',{lead:l,unit:u})}>Convert ▸ Booking</Button></Stack>
+      </CardContent></Card></Grid>
+      <Grid item xs={12} md={5}><Card><CardContent sx={{p:3}}>
+        <Typography variant="subtitle1" mb={2}>Unit</Typography>
+        <Stack direction="row" spacing={2} alignItems="center" mb={2}>
+          <Box sx={{width:48,height:48,borderRadius:2,display:'grid',placeItems:'center',bgcolor:'primary.main',opacity:.9}}>
+            <Icon name="building" size={26} color="#fff"/></Box>
+          <Box><Typography sx={{fontWeight:800}}>{u.code}</Typography>
+            <Typography variant="caption" color="text.secondary">{u.config} · {u.area} · Floor {u.floor}</Typography></Box></Stack>
+        <Stack spacing={1}>
+          <Row k="List Price" v={inr(u.price)}/>
+          <Row k="Token" v="Rs 50,000"/>
+          <Row k="Status" v={<StatusChip label="Available"/>}/>
+        </Stack>
+      </CardContent></Card></Grid>
+    </Grid>
+  </Box>;
+}
+function Row({k,v}){ return <Stack direction="row" justifyContent="space-between" alignItems="center">
+  <Typography variant="body2" color="text.secondary">{k}</Typography>
+  <Typography variant="body2" sx={{fontWeight:700}} component="div">{v}</Typography></Stack>; }
+
+function Booking({payload,go}){
+  const l=(payload&&payload.lead)||LEADS[0]; const u=(payload&&payload.unit)||UNITS[0];
+  const [step,setStep]=useState(0); const [done,setDone]=useState(false);
+  const discount=50000, agreement=u.price-discount, booking=Math.round(agreement*0.1);
+  const steps=['Unit & Customer','Pricing','Confirm'];
+  return <Box maxWidth={980}>
+    <Card><CardContent sx={{p:3}}>
+      <Stepper activeStep={step} sx={{mb:3}}>{steps.map(s=><Step key={s}><StepLabel>{s}</StepLabel></Step>)}</Stepper>
+      <Grid container spacing={2}>
+        <Grid item xs={12} md={7}>
+          {step===0 && <Grid container spacing={2}>
+            <Grid item xs={12} sm={6}><TextField fullWidth size="small" label="Project" value={u.project} InputProps={{readOnly:true}}/></Grid>
+            <Grid item xs={12} sm={6}><TextField fullWidth size="small" label="Unit" value={u.code} InputProps={{readOnly:true}}/></Grid>
+            <Grid item xs={12} sm={6}><TextField fullWidth size="small" label="Customer / Lead" value={l.name+' ('+l.code+')'} InputProps={{readOnly:true}}/></Grid>
+            <Grid item xs={12} sm={6}><TextField fullWidth size="small" label="Booking date" type="date" defaultValue="2026-06-11" InputLabelProps={{shrink:true}}/></Grid>
+            <Grid item xs={12} sm={6}><TextField select fullWidth size="small" label="Sales agent" defaultValue={l.agent}>
+              {['Ramesh M.','Suresh K.','Priya D.','Anil V.'].map(a=><MenuItem key={a} value={a}>{a}</MenuItem>)}</TextField></Grid>
+          </Grid>}
+          {step===1 && <Grid container spacing={2}>
+            <Grid item xs={12} sm={6}><TextField fullWidth size="small" label="Agreement Value" value={inr(agreement)}/></Grid>
+            <Grid item xs={12} sm={6}><TextField fullWidth size="small" label="Discount" value={inr(discount)}/></Grid>
+            <Grid item xs={12} sm={6}><TextField fullWidth size="small" label="Booking Amount (10%)" value={inr(booking)}/></Grid>
+            <Grid item xs={12} sm={6}><TextField select fullWidth size="small" label="Payment Plan" defaultValue="Construction Linked">
+              {['Construction Linked','Down Payment','Flexi'].map(a=><MenuItem key={a} value={a}>{a}</MenuItem>)}</TextField></Grid>
+          </Grid>}
+          {step===2 && <Box>
+            <Typography variant="body2" color="text.secondary" mb={1}>Review and confirm. On create, the unit becomes <b>Booked</b>, a payment schedule is generated, and incentive is auto-computed.</Typography>
+            <Stack spacing={.6}>
+              <Row k="Customer" v={l.name}/><Row k="Unit" v={u.code+' · '+u.config}/>
+              <Row k="Agreement Value" v={inr(agreement)}/><Row k="Booking Amount" v={inr(booking)}/></Stack>
+          </Box>}
+        </Grid>
+        <Grid item xs={12} md={5}><Paper variant="outlined" sx={{p:2.4,borderRadius:3}}>
+          <Typography variant="subtitle1" mb={1.5}>Summary</Typography>
+          <Stack spacing={1}>
+            <Row k="List Price" v={inr(u.price)}/><Row k="Discount" v={'– '+inr(discount)}/>
+            <Divider/><Row k="Agreement Value" v={<b>{inr(agreement)}</b>}/>
+            <Row k="Booking Amount" v={<b>{inr(booking)}</b>}/><Divider/>
+            <Row k="Balance Due" v={inr(agreement-booking)}/></Stack>
+        </Paper></Grid>
+      </Grid>
+      <Stack direction="row" justifyContent="space-between" mt={3}>
+        <Button disabled={step===0} onClick={()=>setStep(s=>s-1)}>Back</Button>
+        {step<2 ? <Button variant="contained" onClick={()=>setStep(s=>s+1)}>Next</Button>
+          : <Button variant="contained" color="success" startIcon={<Icon name="check" size={16} color="#fff"/>}
+              onClick={()=>setDone(true)}>Create Booking</Button>}
+      </Stack>
+    </CardContent></Card>
+    <Snackbar open={done} autoHideDuration={2500} onClose={()=>setDone(false)} anchorOrigin={{vertical:'bottom',horizontal:'center'}}>
+      <Alert severity="success" variant="filled" action={<Button color="inherit" size="small" onClick={()=>go('Customer 360',l)}>View Customer</Button>}>
+        Booking created · {u.code} booked</Alert></Snackbar>
+  </Box>;
+}
+
+function Customer360({lead}){
+  const l=lead||LEADS[0]; const [tab,setTab]=useState(0);
+  const sched=[['On Booking','10 Apr',460000,'Received'],['Agreement','25 May',920000,'Received'],
+    ['Slab Stage','30 Jul',1840000,'Due'],['Possession','15 Dec',1380000,'Due']];
+  const docs=[['PAN Card','Verified'],['Aadhaar','Verified'],['Booking Form','Received'],['Agreement','Pending']];
+  return <Box>
+    <Card sx={{mb:2}}><CardContent sx={{p:2.4}}>
+      <Stack direction={{xs:'column',md:'row'}} justifyContent="space-between" spacing={2}>
+        <Stack direction="row" spacing={2} alignItems="center">
+          <Avatar sx={{width:52,height:52,bgcolor:'primary.main',fontWeight:800}}>{l.initials}</Avatar>
+          <Box><Typography variant="h5">{l.name}</Typography>
+            <Typography variant="body2" color="text.secondary">CUST-1042 · {l.city} · End User</Typography>
+            <Stack direction="row" spacing={1} mt={1}><StatusChip label="Verified"/><Chip size="small" color="info" label="End User" sx={{fontWeight:700}}/></Stack></Box>
+        </Stack>
+        <Button variant="outlined" startIcon={<Icon name="edit" size={16}/>}>Edit Profile</Button>
+      </Stack></CardContent></Card>
+    <Grid container spacing={2} mb={2}>
+      <Grid item xs={6} md={3}><KpiCard icon="building" color="info" label="UNITS OWNED" value="1"/></Grid>
+      <Grid item xs={6} md={3}><KpiCard icon="wallet" color="secondary" label="TOTAL VALUE" value="Rs 46.0 L"/></Grid>
+      <Grid item xs={6} md={3}><KpiCard icon="check" color="success" label="PAID" value="Rs 12.8 L"/></Grid>
+      <Grid item xs={6} md={3}><KpiCard icon="clock" color="error" label="OUTSTANDING" value="Rs 33.2 L"/></Grid>
+    </Grid>
+    <Card><CardContent sx={{p:2.4}}>
+      <Tabs value={tab} onChange={(e,v)=>setTab(v)} sx={{mb:2}}>
+        {['Profile / KYC','Payments','Documents'].map(t=><Tab key={t} label={t}/>)}</Tabs>
+      {tab===0 && <Grid container spacing={2}>{[['Phone',l.phone],['Email',l.email],['City',l.city],['PAN','ABCDE1234F'],['Category','End User'],['Co-applicant','—']].map(([k,v])=>
+        <Grid item xs={12} sm={6} md={4} key={k}><Typography variant="overline" color="text.secondary" sx={{fontWeight:800}}>{k}</Typography>
+          <Typography variant="body2" sx={{fontWeight:600}}>{v}</Typography></Grid>)}</Grid>}
+      {tab===1 && <Table size="small"><TableHead><TableRow>
+        <TableCell>Milestone</TableCell><TableCell>Due</TableCell><TableCell align="right">Amount</TableCell><TableCell>Status</TableCell></TableRow></TableHead>
+        <TableBody>{sched.map(([m,d,a,s])=><TableRow key={m} hover>
+          <TableCell sx={{fontWeight:600}}>{m}</TableCell><TableCell>{d}</TableCell>
+          <TableCell align="right" sx={{fontWeight:700}}>{inr(a)}</TableCell><TableCell><StatusChip label={s}/></TableCell></TableRow>)}</TableBody></Table>}
+      {tab===2 && <Stack spacing={1}>{docs.map(([d,s])=>
+        <Paper key={d} variant="outlined" sx={{p:1.5,borderRadius:2,display:'flex',alignItems:'center',gap:1.5}}>
+          <Icon name="file" size={20}/><Typography variant="body2" sx={{fontWeight:600,flex:1}}>{d}</Typography><StatusChip label={s}/></Paper>)}</Stack>}
+    </CardContent></Card>
+  </Box>;
+}
+
+function Collections(){
+  const [rows,setRows]=useState(COLLECTIONS); const [open,setOpen]=useState(null); const [amt,setAmt]=useState('');
+  const due=rows.reduce((s,r)=>s+r.amt,0), recd=rows.reduce((s,r)=>s+r.recd,0);
+  const eff=Math.round(recd/due*100), overdue=rows.filter(r=>r.status==='Overdue').reduce((s,r)=>s+r.amt,0);
+  function record(){ setRows(rs=>rs.map(r=>r.pay===open.pay?{...r,recd:r.amt,status:'Received'}:r)); setOpen(null); setAmt(''); }
+  return <Box>
+    <Grid container spacing={2} mb={2}>
+      <Grid item xs={6} md={3}><KpiCard icon="wallet" color="info" label="DEMAND DUE" value={'Rs '+(due/100000).toFixed(1)+' L'}/></Grid>
+      <Grid item xs={6} md={3}><KpiCard icon="check" color="success" label="RECEIVED" value={'Rs '+(recd/100000).toFixed(1)+' L'} delta="+6%" good/></Grid>
+      <Grid item xs={6} md={3}><KpiCard icon="chart" color="warning" label="EFFICIENCY" value={eff+'%'} delta="-12%"/></Grid>
+      <Grid item xs={6} md={3}><KpiCard icon="clock" color="error" label="OVERDUE" value={'Rs '+(overdue/100000).toFixed(1)+' L'}/></Grid>
+    </Grid>
+    <Section title="Receivables">
+      <Table size="small"><TableHead><TableRow>
+        <TableCell>Payment</TableCell><TableCell>Booking</TableCell><TableCell>Customer</TableCell>
+        <TableCell>Milestone</TableCell><TableCell>Due</TableCell><TableCell align="right">Amount</TableCell>
+        <TableCell>Status</TableCell><TableCell align="right">Action</TableCell></TableRow></TableHead>
+        <TableBody>{rows.map(r=><TableRow key={r.pay} hover>
+          <TableCell sx={{fontWeight:700}}>{r.pay}</TableCell><TableCell>{r.booking}</TableCell><TableCell>{r.customer}</TableCell>
+          <TableCell>{r.milestone}</TableCell><TableCell>{r.due}</TableCell>
+          <TableCell align="right" sx={{fontWeight:700}}>{inr(r.amt)}</TableCell>
+          <TableCell><StatusChip label={r.status}/></TableCell>
+          <TableCell align="right">{r.status!=='Received' &&
+            <Button size="small" variant="outlined" onClick={()=>setOpen(r)}>Record Receipt</Button>}</TableCell>
+        </TableRow>)}</TableBody></Table>
+    </Section>
+    <Dialog open={!!open} onClose={()=>setOpen(null)} maxWidth="xs" fullWidth>
+      <DialogTitle>Record Receipt</DialogTitle>
+      <DialogContent><Stack spacing={2} mt={1}>
+        <TextField label="Milestone" value={open?open.milestone:''} size="small" InputProps={{readOnly:true}}/>
+        <TextField label="Amount due" value={open?inr(open.amt):''} size="small" InputProps={{readOnly:true}}/>
+        <TextField label="Received amount" size="small" value={amt} onChange={e=>setAmt(e.target.value)} placeholder="Enter amount"/>
+        <TextField select label="Mode" size="small" defaultValue="NEFT">{['NEFT','UPI','Cheque'].map(m=><MenuItem key={m} value={m}>{m}</MenuItem>)}</TextField>
+      </Stack></DialogContent>
+      <DialogActions><Button onClick={()=>setOpen(null)}>Cancel</Button>
+        <Button variant="contained" color="success" onClick={record}>Save Receipt</Button></DialogActions>
+    </Dialog>
+  </Box>;
+}
+
+/* ---------------- APP SHELL ---------------- */
+const SUB = { 'Dashboard':'Portfolio overview · This month', 'Leads':'520 leads · 180 qualified',
+  'Lead Detail':'Lead 360 view', 'Site Visit':'Schedule & track visits', 'Reservation':'Hold a unit',
+  'Booking':'Create a booking', 'Customer 360':'Customer record', 'Collections':'Receivables' };
+const DRAWER = 248;
+
+function App(){
+  const [mode,setMode]=useState('dark');
+  const [screen,setScreen]=useState('Dashboard');
+  const [lead,setLead]=useState(LEADS[0]);
+  const [payload,setPayload]=useState(null);
+  const theme = useMemo(()=>getTheme(mode),[mode]);
+  function go(s,data){
+    if(s==='Lead Detail'||s==='Site Visit'||s==='Reservation'||s==='Customer 360'){ if(data) setLead(data); }
+    if(s==='Booking') setPayload(data);
+    setScreen(s); window.scrollTo(0,0);
+  }
+  const palette = theme.palette;
+  const cssVars = { '--ic':palette.text.secondary, '--mui-primary':palette.primary.main,
+    '--mui-info':palette.info.main, '--mui-success':palette.success.main, '--mui-warning':palette.warning.main,
+    '--mui-error':palette.error.main, '--mui-secondary':palette.secondary.main };
+  let body;
+  if(screen==='Dashboard') body=<Dashboard go={go}/>;
+  else if(screen==='Leads') body=<Leads go={go}/>;
+  else if(screen==='Lead Detail') body=<LeadDetail lead={lead} go={go}/>;
+  else if(screen==='Site Visit') body=<SiteVisit lead={lead} go={go}/>;
+  else if(screen==='Reservation') body=<Reservation lead={lead} go={go}/>;
+  else if(screen==='Booking') body=<Booking payload={payload} go={go}/>;
+  else if(screen==='Customer 360') body=<Customer360 lead={lead}/>;
+  else body=<Collections/>;
+
+  return <ThemeProvider theme={theme}><CssBaseline/>
+    <Box sx={{display:'flex', ...cssVars}}>
+      <Drawer variant="permanent" sx={{ width:DRAWER, flexShrink:0,
+        '& .MuiDrawer-paper':{ width:DRAWER, boxSizing:'border-box', border:'none',
+          bgcolor: mode==='dark'?'#0B1521':'#15314B', color:'#fff' } }}>
+        <Box sx={{p:2.2, display:'flex', alignItems:'center', gap:1.2}}>
+          <Box sx={{width:34,height:34,borderRadius:2,bgcolor:'secondary.main',display:'grid',placeItems:'center'}}>
+            <Icon name="building" size={20} color="#15314B"/></Box>
+          <Box><Typography sx={{fontWeight:800,fontSize:18,lineHeight:1}}>EstateCRM</Typography>
+            <Typography sx={{fontSize:10,color:'#AEC2D8'}}>Balaghat · Raipur</Typography></Box>
+        </Box>
+        <Divider sx={{borderColor:'rgba(255,255,255,.08)'}}/>
+        <List sx={{px:1.2, py:1}}>{NAV.map(([name,icn])=>{
+          const active = name===screen;
+          return <ListItemButton key={name} selected={active} onClick={()=>go(name, name==='Lead Detail'||name==='Site Visit'||name==='Reservation'||name==='Customer 360'?lead:undefined)}
+            sx={{ borderRadius:2, mb:.4, color: active?'#fff':'#AEC2D8',
+              '&.Mui-selected':{ bgcolor: mode==='dark'?'#1C3454':'#21456B', '&:hover':{bgcolor:'#21456B'} },
+              borderLeft: active?'3px solid':'3px solid transparent', borderColor: active?'secondary.main':'transparent' }}>
+            <ListItemIcon sx={{minWidth:34, color: active?'#fff':'#8FA2B8'}}><Icon name={icn} size={18} color={active?'#fff':'#8FA2B8'}/></ListItemIcon>
+            <ListItemText primary={name} primaryTypographyProps={{fontSize:13.5, fontWeight: active?700:500}}/></ListItemButton>;
+        })}</List>
+        <Box sx={{mt:'auto', p:2, display:'flex', alignItems:'center', gap:1.2}}>
+          <Avatar sx={{width:30,height:30,bgcolor:'secondary.main',fontSize:12,fontWeight:800}}>NP</Avatar>
+          <Box><Typography sx={{fontSize:12,fontWeight:700}}>Nishant P.</Typography>
+            <Typography sx={{fontSize:10,color:'#AEC2D8'}}>Admin</Typography></Box></Box>
+      </Drawer>
+
+      <Box sx={{flexGrow:1, minHeight:'100vh', bgcolor:'background.default'}}>
+        <AppBar position="sticky" elevation={0} color="default"
+          sx={{ bgcolor:'background.paper', borderBottom:1, borderColor:'divider' }}>
+          <Toolbar sx={{gap:2}}>
+            <Box sx={{flexShrink:0}}>
+              <Typography variant="h6" sx={{fontWeight:800,lineHeight:1.1}}>{screen}</Typography>
+              <Typography variant="caption" color="text.secondary">{SUB[screen]}</Typography></Box>
+            <Box flex={1}/>
+            <TextField size="small" placeholder="Search…" sx={{maxWidth:240, display:{xs:'none',md:'block'}}}
+              InputProps={{ startAdornment:<InputAdornment position="start"><Icon name="search" size={18}/></InputAdornment> }}/>
+            <Tooltip title="Toggle light / dark">
+              <IconButton onClick={()=>setMode(m=>m==='dark'?'light':'dark')} color="inherit">
+                <Icon name={mode==='dark'?'sun':'moon'} size={20}/></IconButton></Tooltip>
+            <IconButton color="inherit"><Icon name="bell" size={20}/></IconButton>
+            <Avatar sx={{width:32,height:32,bgcolor:'secondary.main',fontSize:13,fontWeight:800}}>NP</Avatar>
+          </Toolbar>
+        </AppBar>
+        <Box sx={{p:{xs:2,md:3}}}>
+          <Breadcrumbs sx={{mb:2}} separator="›">
+            <Link underline="hover" color="inherit" sx={{cursor:'pointer'}} onClick={()=>go('Dashboard')}>Home</Link>
+            <Typography color="text.primary" sx={{fontWeight:600}}>{screen}</Typography>
+          </Breadcrumbs>
+          {body}
+          <Typography variant="caption" color="text.secondary" sx={{display:'block',mt:4,textAlign:'center'}}>
+            EstateCRM — front-end prototype for stakeholder review · sample data only · no live DB/API/KPI changes</Typography>
+        </Box>
+      </Box>
+    </Box>
+  </ThemeProvider>;
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
+                                                                                                                                                                     

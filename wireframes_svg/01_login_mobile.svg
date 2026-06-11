@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" font-family="Arial">
+<rect x="0" y="0" width="390" height="844" fill="#FFFFFF"/>
+<rect x="0" y="0" width="390" height="844" rx="0" fill="#EEF1F5"/>
+<circle cx="195.0" cy="180" r="30" fill="#1F3864"/>
+<text x="195.0" y="250" font-family="Arial" font-size="20" fill="#3A4252" font-weight="bold" text-anchor="middle">RealEstate CRM</text>
+<text x="195.0" y="276" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="middle">Sign in</text>
+<text x="32" y="330" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Email *</text>
+<rect x="32" y="338" width="326" height="44" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="32" y="402" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Password *</text>
+<rect x="32" y="410" width="326" height="44" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="358" y="480" font-family="Arial" font-size="11" fill="#2E5496" font-weight="normal" text-anchor="end">Forgot password?</text>
+<rect x="32" y="500" width="326" height="48" rx="8" fill="#1F3864"/>
+<text x="195.0" y="530" font-family="Arial" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle">Login</text>
+</svg>

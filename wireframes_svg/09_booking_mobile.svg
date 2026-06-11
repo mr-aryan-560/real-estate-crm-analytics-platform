@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="880" viewBox="0 0 390 880" font-family="Arial">
+<rect x="0" y="0" width="390" height="880" fill="#FFFFFF"/>
+<rect x="0" y="0" width="390" height="52" rx="0" fill="#1F3864"/>
+<text x="16" y="33" font-family="Arial" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="start">&lt;  New Booking</text>
+<circle cx="362" cy="26" r="13" fill="#33508A"/>
+<text x="20" y="78" font-family="Arial" font-size="12" fill="#3A4252" font-weight="bold" text-anchor="start">Unit Selection</text>
+<text x="20" y="100" font-family="Arial" font-size="10" fill="#8A93A2" font-weight="bold" text-anchor="start">Project</text>
+<rect x="16" y="106" width="358" height="40" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="20" y="164" font-family="Arial" font-size="10" fill="#8A93A2" font-weight="bold" text-anchor="start">Unit (Available)</text>
+<rect x="16" y="170" width="358" height="40" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="20" y="236" font-family="Arial" font-size="12" fill="#3A4252" font-weight="bold" text-anchor="start">Customer</text>
+<text x="20" y="258" font-family="Arial" font-size="10" fill="#8A93A2" font-weight="bold" text-anchor="start">Customer / Lead</text>
+<rect x="16" y="264" width="358" height="40" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="20" y="322" font-family="Arial" font-size="10" fill="#8A93A2" font-weight="bold" text-anchor="start">Booking Date</text>
+<rect x="16" y="328" width="358" height="40" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="20" y="394" font-family="Arial" font-size="12" fill="#3A4252" font-weight="bold" text-anchor="start">Pricing</text>
+<text x="20" y="416" font-family="Arial" font-size="10" fill="#8A93A2" font-weight="bold" text-anchor="start">Agreement Value</text>
+<rect x="16" y="422" width="358" height="40" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="20" y="480" font-family="Arial" font-size="10" fill="#8A93A2" font-weight="bold" text-anchor="start">Discount</text>
+<rect x="16" y="486" width="358" height="40" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="20" y="544" font-family="Arial" font-size="10" fill="#8A93A2" font-weight="bold" text-anchor="start">Sales Agent</text>
+<rect x="16" y="550" width="358" height="40" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<rect x="0" y="820" width="390" height="60" rx="0" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<rect x="16" y="832" width="358" height="36" rx="8" fill="#1F3864"/>
+<text x="195.0" y="856" font-family="Arial" font-size="13" fill="#FFFFFF" font-weight="bold" text-anchor="middle">Create Booking</text>
+</svg>

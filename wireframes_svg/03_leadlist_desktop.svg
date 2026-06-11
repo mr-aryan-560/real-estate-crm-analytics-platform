@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="860" viewBox="0 0 1440 860" font-family="Arial">
+<rect x="0" y="0" width="1440" height="860" fill="#FFFFFF"/>
+<rect x="0" y="0" width="232" height="860" rx="0" fill="#1F3864"/>
+<text x="24" y="38" font-family="Arial" font-size="16" fill="#FFFFFF" font-weight="bold" text-anchor="start">RealEstate CRM</text>
+<line x1="16" y1="56" x2="216" y2="56" stroke="#3A5285" stroke-width="1"/>
+<text x="28" y="88" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Dashboard</text>
+<rect x="12" y="106" width="208" height="34" rx="6" fill="#33508A"/>
+<text x="28" y="128" font-family="Arial" font-size="13" fill="#FFFFFF" font-weight="bold" text-anchor="start">Leads</text>
+<text x="28" y="168" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Follow-Up</text>
+<text x="28" y="208" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Site Visit</text>
+<text x="28" y="248" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Inventory</text>
+<text x="28" y="288" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Reservation</text>
+<text x="28" y="328" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Booking</text>
+<text x="28" y="368" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Customer 360</text>
+<text x="28" y="408" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Collections</text>
+<text x="28" y="448" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Channel Partner</text>
+<text x="28" y="488" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Reports</text>
+<text x="28" y="528" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Settings</text>
+<rect x="232" y="0" width="1208" height="56" rx="0" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="256" y="35" font-family="Arial" font-size="18" fill="#3A4252" font-weight="bold" text-anchor="start">Leads</text>
+<rect x="1140" y="12" width="180" height="32" rx="16" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="1152" y="33" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="start">Search...</text>
+<circle cx="1350" cy="28" r="16" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="1376" y="33" font-family="Arial" font-size="12" fill="#3A4252" font-weight="normal" text-anchor="start">Nishant v</text>
+<rect x="256" y="80" width="1160" height="52" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<rect x="272" y="92" width="78.80000000000001" height="28" rx="6" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="282" y="110" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Project  v</text>
+<rect x="360.8" y="92" width="66.0" height="28" rx="6" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="370.8" y="110" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Stage  v</text>
+<rect x="436.8" y="92" width="72.4" height="28" rx="6" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="446.8" y="110" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Status  v</text>
+<rect x="519.2" y="92" width="72.4" height="28" rx="6" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="529.2" y="110" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Source  v</text>
+<rect x="601.6" y="92" width="66.0" height="28" rx="6" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="611.6" y="110" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Agent  v</text>
+<rect x="677.6" y="92" width="66.0" height="28" rx="6" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="687.6" y="110" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Score  v</text>
+<rect x="1326.8" y="90" width="73.2" height="32" rx="6" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="1363.3999999999999" y="111" font-family="Arial" font-size="12" fill="#3A4252" font-weight="bold" text-anchor="middle">Import</text>
+<rect x="1214.8" y="90" width="102.0" height="32" rx="6" fill="#1F3864" stroke="#1F3864" stroke-width="1"/>
+<text x="1265.8" y="111" font-family="Arial" font-size="12" fill="#FFFFFF" font-weight="bold" text-anchor="middle">+ New Lead</text>
+<rect x="256.0" y="148" width="278.0" height="76" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<rect x="256.0" y="148" width="4" height="76" rx="0" fill="#1F3864"/>
+<text x="272.0" y="174" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">TOTAL LEADS</text>
+<text x="272.0" y="200" font-family="Arial" font-size="22" fill="#3A4252" font-weight="bold" text-anchor="start">520</text>
+<rect x="550.0" y="148" width="278.0" height="76" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<rect x="550.0" y="148" width="4" height="76" rx="0" fill="#2E5496"/>
+<text x="566.0" y="174" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">QUALIFIED</text>
+<text x="566.0" y="200" font-family="Arial" font-size="22" fill="#3A4252" font-weight="bold" text-anchor="start">180</text>
+<text x="566.0" y="216" font-family="Arial" font-size="10" fill="#8A93A2" font-weight="normal" text-anchor="start">34.6%</text>
+<rect x="844.0" y="148" width="278.0" height="76" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<rect x="844.0" y="148" width="4" height="76" rx="0" fill="#2E7D32"/>
+<text x="860.0" y="174" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">SITE VISITS</text>
+<text x="860.0" y="200" font-family="Arial" font-size="22" fill="#3A4252" font-weight="bold" text-anchor="start">67</text>
+<rect x="1138.0" y="148" width="278.0" height="76" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<rect x="1138.0" y="148" width="4" height="76" rx="0" fill="#B8860B"/>
+<text x="1154.0" y="174" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">NET BOOKINGS</text>
+<text x="1154.0" y="200" font-family="Arial" font-size="22" fill="#3A4252" font-weight="bold" text-anchor="start">18</text>
+<text x="1154.0" y="216" font-family="Arial" font-size="10" fill="#8A93A2" font-weight="normal" text-anchor="start">3.5%</text>
+<rect x="256" y="240" width="1160" height="334" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<rect x="256" y="240" width="1160" height="28" rx="8" fill="#F4F6F9" stroke="#D2D7DF" stroke-width="1"/>
+<text x="270" y="259" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Lead Code</text>
+<text x="369.29824561403507" y="259" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Name</text>
+<text x="528.1754385964912" y="259" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Phone</text>
+<text x="647.3333333333333" y="259" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Project</text>
+<text x="766.4912280701753" y="259" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Source</text>
+<text x="875.7192982456139" y="259" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Stage</text>
+<text x="975.017543859649" y="259" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Status</text>
+<text x="1074.3157894736842" y="259" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Agent</text>
+<text x="1203.4035087719299" y="259" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Created</text>
+<text x="1312.6315789473686" y="259" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Actions</text>
+<rect x="270" y="283" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="369.29824561403507" y="283" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="528.1754385964912" y="283" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="647.3333333333333" y="283" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="766.4912280701753" y="283" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="875.7192982456139" y="277" width="46" height="24" rx="12" fill="#E7ECF3" stroke="#D2D7DF" stroke-width="1"/>
+<text x="887.7192982456139" y="293" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Active</text>
+<rect x="975.017543859649" y="277" width="46" height="24" rx="12" fill="#E7ECF3" stroke="#D2D7DF" stroke-width="1"/>
+<text x="987.017543859649" y="293" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Active</text>
+<rect x="1074.3157894736842" y="283" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="1203.4035087719299" y="283" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<text x="1312.6315789473686" y="290" font-family="Arial" font-size="12" fill="#2E5496" font-weight="normal" text-anchor="start">...  Edit</text>
+<line x1="256" y1="302" x2="1416" y2="302" stroke="#EDEFF3" stroke-width="1"/>
+<rect x="270" y="317" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="369.29824561403507" y="317" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="528.1754385964912" y="317" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="647.3333333333333" y="317" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="766.4912280701753" y="317" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="875.7192982456139" y="311" width="46" height="24" rx="12" fill="#E7ECF3" stroke="#D2D7DF" stroke-width="1"/>
+<text x="887.7192982456139" y="327" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Active</text>
+<rect x="975.017543859649" y="311" width="46" height="24" rx="12" fill="#E7ECF3" stroke="#D2D7DF" stroke-width="1"/>
+<text x="987.017543859649" y="327" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Active</text>
+<rect x="1074.3157894736842" y="317" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="1203.4035087719299" y="317" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<text x="1312.6315789473686" y="324" font-family="Arial" font-size="12" fill="#2E5496" font-weight="normal" text-anchor="start">...  Edit</text>
+<line x1="256" y1="336" x2="1416" y2="336" stroke="#EDEFF3" stroke-width="1"/>
+<rect x="270" y="351" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="369.29824561403507" y="351" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="528.1754385964912" y="351" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="647.3333333333333" y="351" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="766.4912280701753" y="351" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="875.7192982456139" y="345" width="46" height="24" rx="12" fill="#E7ECF3" stroke="#D2D7DF" stroke-width="1"/>
+<text x="887.7192982456139" y="361" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Active</text>
+<rect x="975.017543859649" y="345" width="46" height="24" rx="12" fill="#E7ECF3" stroke="#D2D7DF" stroke-width="1"/>
+<text x="987.017543859649" y="361" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Active</text>
+<rect x="1074.3157894736842" y="351" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="1203.4035087719299" y="351" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<text x="1312.6315789473686" y="358" font-family="Arial" font-size="12" fill="#2E5496" font-weight="normal" text-anchor="start">...  Edit</text>
+<line x1="256" y1="370" x2="1416" y2="370" stroke="#EDEFF3" stroke-width="1"/>
+<rect x="270" y="385" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="369.29824561403507" y="385" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="528.1754385964912" y="385" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="647.3333333333333" y="385" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="766.4912280701753" y="385" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="875.7192982456139" y="379" width="46" height="24" rx="12" fill="#E7ECF3" stroke="#D2D7DF" stroke-width="1"/>
+<text x="887.7192982456139" y="395" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Active</text>
+<rect x="975.017543859649" y="379" width="46" height="24" rx="12" fill="#E7ECF3" stroke="#D2D7DF" stroke-width="1"/>
+<text x="987.017543859649" y="395" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Active</text>
+<rect x="1074.3157894736842" y="385" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="1203.4035087719299" y="385" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<text x="1312.6315789473686" y="392" font-family="Arial" font-size="12" fill="#2E5496" font-weight="normal" text-anchor="start">...  Edit</text>
+<line x1="256" y1="404" x2="1416" y2="404" stroke="#EDEFF3" stroke-width="1"/>
+<rect x="270" y="419" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="369.29824561403507" y="419" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="528.1754385964912" y="419" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="647.3333333333333" y="419" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="766.4912280701753" y="419" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="875.7192982456139" y="413" width="46" height="24" rx="12" fill="#E7ECF3" stroke="#D2D7DF" stroke-width="1"/>
+<text x="887.7192982456139" y="429" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Active</text>
+<rect x="975.017543859649" y="413" width="46" height="24" rx="12" fill="#E7ECF3" stroke="#D2D7DF" stroke-width="1"/>
+<text x="987.017543859649" y="429" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Active</text>
+<rect x="1074.3157894736842" y="419" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="1203.4035087719299" y="419" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<text x="1312.6315789473686" y="426" font-family="Arial" font-size="12" fill="#2E5496" font-weight="normal" text-anchor="start">...  Edit</text>
+<line x1="256" y1="438" x2="1416" y2="438" stroke="#EDEFF3" stroke-width="1"/>
+<rect x="270" y="453" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="369.29824561403507" y="453" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="528.1754385964912" y="453" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="647.3333333333333" y="453" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="766.4912280701753" y="453" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="875.7192982456139" y="447" width="46" height="24" rx="12" fill="#E7ECF3" stroke="#D2D7DF" stroke-width="1"/>
+<text x="887.7192982456139" y="463" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Active</text>
+<rect x="975.017543859649" y="447" width="46" height="24" rx="12" fill="#E7ECF3" stroke="#D2D7DF" stroke-width="1"/>
+<text x="987.017543859649" y="463" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Active</text>
+<rect x="1074.3157894736842" y="453" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="1203.4035087719299" y="453" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<text x="1312.6315789473686" y="460" font-family="Arial" font-size="12" fill="#2E5496" font-weight="normal" text-anchor="start">...  Edit</text>
+<line x1="256" y1="472" x2="1416" y2="472" stroke="#EDEFF3" stroke-width="1"/>
+<rect x="270" y="487" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="369.29824561403507" y="487" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="528.1754385964912" y="487" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="647.3333333333333" y="487" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="766.4912280701753" y="487" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="875.7192982456139" y="481" width="46" height="24" rx="12" fill="#E7ECF3" stroke="#D2D7DF" stroke-width="1"/>
+<text x="887.7192982456139" y="497" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Active</text>
+<rect x="975.017543859649" y="481" width="46" height="24" rx="12" fill="#E7ECF3" stroke="#D2D7DF" stroke-width="1"/>
+<text x="987.017543859649" y="497" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Active</text>
+<rect x="1074.3157894736842" y="487" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="1203.4035087719299" y="487" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<text x="1312.6315789473686" y="494" font-family="Arial" font-size="12" fill="#2E5496" font-weight="normal" text-anchor="start">...  Edit</text>
+<line x1="256" y1="506" x2="1416" y2="506" stroke="#EDEFF3" stroke-width="1"/>
+<rect x="270" y="521" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="369.29824561403507" y="521" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="528.1754385964912" y="521" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="647.3333333333333" y="521" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="766.4912280701753" y="521" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="875.7192982456139" y="515" width="46" height="24" rx="12" fill="#E7ECF3" stroke="#D2D7DF" stroke-width="1"/>
+<text x="887.7192982456139" y="531" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Active</text>
+<rect x="975.017543859649" y="515" width="46" height="24" rx="12" fill="#E7ECF3" stroke="#D2D7DF" stroke-width="1"/>
+<text x="987.017543859649" y="531" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Active</text>
+<rect x="1074.3157894736842" y="521" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="1203.4035087719299" y="521" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<text x="1312.6315789473686" y="528" font-family="Arial" font-size="12" fill="#2E5496" font-weight="normal" text-anchor="start">...  Edit</text>
+<line x1="256" y1="540" x2="1416" y2="540" stroke="#EDEFF3" stroke-width="1"/>
+<rect x="270" y="555" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="369.29824561403507" y="555" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="528.1754385964912" y="555" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="647.3333333333333" y="555" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="766.4912280701753" y="555" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="875.7192982456139" y="549" width="46" height="24" rx="12" fill="#E7ECF3" stroke="#D2D7DF" stroke-width="1"/>
+<text x="887.7192982456139" y="565" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Active</text>
+<rect x="975.017543859649" y="549" width="46" height="24" rx="12" fill="#E7ECF3" stroke="#D2D7DF" stroke-width="1"/>
+<text x="987.017543859649" y="565" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Active</text>
+<rect x="1074.3157894736842" y="555" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="1203.4035087719299" y="555" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<text x="1312.6315789473686" y="562" font-family="Arial" font-size="12" fill="#2E5496" font-weight="normal" text-anchor="start">...  Edit</text>
+<text x="256" y="592" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="normal" text-anchor="start">Rows 1–9 of ... </text>
+<rect x="1266" y="576" width="150" height="26" rx="6" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="1278" y="593" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">&lt;  1  2  3  ...  &gt;</text>
+</svg>

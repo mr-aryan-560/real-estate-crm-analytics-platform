@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="860" viewBox="0 0 1440 860" font-family="Arial">
+<rect x="0" y="0" width="1440" height="860" fill="#FFFFFF"/>
+<rect x="0" y="0" width="232" height="860" rx="0" fill="#1F3864"/>
+<text x="24" y="38" font-family="Arial" font-size="16" fill="#FFFFFF" font-weight="bold" text-anchor="start">RealEstate CRM</text>
+<line x1="16" y1="56" x2="216" y2="56" stroke="#3A5285" stroke-width="1"/>
+<text x="28" y="88" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Dashboard</text>
+<text x="28" y="128" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Leads</text>
+<text x="28" y="168" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Follow-Up</text>
+<text x="28" y="208" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Site Visit</text>
+<text x="28" y="248" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Inventory</text>
+<text x="28" y="288" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Reservation</text>
+<text x="28" y="328" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Booking</text>
+<text x="28" y="368" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Customer 360</text>
+<text x="28" y="408" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Collections</text>
+<text x="28" y="448" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Channel Partner</text>
+<text x="28" y="488" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Reports</text>
+<rect x="12" y="506" width="208" height="34" rx="6" fill="#33508A"/>
+<text x="28" y="528" font-family="Arial" font-size="13" fill="#FFFFFF" font-weight="bold" text-anchor="start">Settings</text>
+<rect x="232" y="0" width="1208" height="56" rx="0" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="256" y="35" font-family="Arial" font-size="18" fill="#3A4252" font-weight="bold" text-anchor="start">Settings</text>
+<rect x="1140" y="12" width="180" height="32" rx="16" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="1152" y="33" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="start">Search...</text>
+<circle cx="1350" cy="28" r="16" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="1376" y="33" font-family="Arial" font-size="12" fill="#3A4252" font-weight="normal" text-anchor="start">Nishant v</text>
+<rect x="256" y="80" width="250" height="560" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="276" y="111" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="start">Profile</text>
+<rect x="264" y="132" width="234" height="36" rx="6" fill="#EEF2F8"/>
+<text x="276" y="155" font-family="Arial" font-size="12" fill="#3A4252" font-weight="bold" text-anchor="start">Users &amp; Roles</text>
+<text x="276" y="199" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="start">Projects &amp; Inventory</text>
+<text x="276" y="243" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="start">Picklists</text>
+<text x="276" y="287" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="start">Incentive Plans</text>
+<text x="276" y="331" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="start">Document Checklists</text>
+<text x="276" y="375" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="start">Integrations</text>
+<text x="276" y="419" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="start">Notifications &amp; SLA</text>
+<rect x="522" y="80" width="894" height="560" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="538" y="104" font-family="Arial" font-size="13" fill="#3A4252" font-weight="bold" text-anchor="start">Users &amp; Roles</text>
+<line x1="522" y1="116" x2="1416" y2="116" stroke="#EDEFF3" stroke-width="1"/>
+<rect x="538" y="130" width="862" height="52" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<rect x="554" y="142" width="59.6" height="28" rx="6" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="564" y="160" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Role  v</text>
+<rect x="623.6" y="142" width="98.0" height="28" rx="6" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="633.6" y="160" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Department  v</text>
+<rect x="731.6" y="142" width="72.4" height="28" rx="6" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="741.6" y="160" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Status  v</text>
+<rect x="1282.0" y="140" width="102.0" height="32" rx="6" fill="#1F3864" stroke="#1F3864" stroke-width="1"/>
+<text x="1333.0" y="161" font-family="Arial" font-size="12" fill="#FFFFFF" font-weight="bold" text-anchor="middle">+ Add User</text>
+<rect x="538" y="194" width="862" height="232" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<rect x="538" y="194" width="862" height="28" rx="8" fill="#F4F6F9" stroke="#D2D7DF" stroke-width="1"/>
+<text x="552" y="213" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Name</text>
+<text x="720.9113924050632" y="213" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Email</text>
+<text x="910.9367088607594" y="213" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Role</text>
+<text x="1037.6202531645567" y="213" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Department</text>
+<text x="1174.8607594936707" y="213" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Status</text>
+<text x="1280.4303797468351" y="213" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Actions</text>
+<rect x="552" y="237" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="720.9113924050632" y="237" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="910.9367088607594" y="237" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="1037.6202531645567" y="237" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="1174.8607594936707" y="231" width="46" height="24" rx="12" fill="#E7ECF3" stroke="#D2D7DF" stroke-width="1"/>
+<text x="1186.8607594936707" y="247" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Active</text>
+<text x="1280.4303797468351" y="244" font-family="Arial" font-size="12" fill="#2E5496" font-weight="normal" text-anchor="start">...  Edit</text>
+<line x1="538" y1="256" x2="1400" y2="256" stroke="#EDEFF3" stroke-width="1"/>
+<rect x="552" y="271" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="720.9113924050632" y="271" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="910.9367088607594" y="271" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="1037.6202531645567" y="271" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="1174.8607594936707" y="265" width="46" height="24" rx="12" fill="#E7ECF3" stroke="#D2D7DF" stroke-width="1"/>
+<text x="1186.8607594936707" y="281" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Active</text>
+<text x="1280.4303797468351" y="278" font-family="Arial" font-size="12" fill="#2E5496" font-weight="normal" text-anchor="start">...  Edit</text>
+<line x1="538" y1="290" x2="1400" y2="290" stroke="#EDEFF3" stroke-width="1"/>
+<rect x="552" y="305" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="720.9113924050632" y="305" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="910.9367088607594" y="305" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="1037.6202531645567" y="305" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="1174.8607594936707" y="299" width="46" height="24" rx="12" fill="#E7ECF3" stroke="#D2D7DF" stroke-width="1"/>
+<text x="1186.8607594936707" y="315" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Active</text>
+<text x="1280.4303797468351" y="312" font-family="Arial" font-size="12" fill="#2E5496" font-weight="normal" text-anchor="start">...  Edit</text>
+<line x1="538" y1="324" x2="1400" y2="324" stroke="#EDEFF3" stroke-width="1"/>
+<rect x="552" y="339" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="720.9113924050632" y="339" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="910.9367088607594" y="339" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="1037.6202531645567" y="339" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="1174.8607594936707" y="333" width="46" height="24" rx="12" fill="#E7ECF3" stroke="#D2D7DF" stroke-width="1"/>
+<text x="1186.8607594936707" y="349" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Active</text>
+<text x="1280.4303797468351" y="346" font-family="Arial" font-size="12" fill="#2E5496" font-weight="normal" text-anchor="start">...  Edit</text>
+<line x1="538" y1="358" x2="1400" y2="358" stroke="#EDEFF3" stroke-width="1"/>
+<rect x="552" y="373" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="720.9113924050632" y="373" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="910.9367088607594" y="373" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="1037.6202531645567" y="373" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="1174.8607594936707" y="367" width="46" height="24" rx="12" fill="#E7ECF3" stroke="#D2D7DF" stroke-width="1"/>
+<text x="1186.8607594936707" y="383" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Active</text>
+<text x="1280.4303797468351" y="380" font-family="Arial" font-size="12" fill="#2E5496" font-weight="normal" text-anchor="start">...  Edit</text>
+<line x1="538" y1="392" x2="1400" y2="392" stroke="#EDEFF3" stroke-width="1"/>
+<rect x="552" y="407" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="720.9113924050632" y="407" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="910.9367088607594" y="407" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="1037.6202531645567" y="407" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="1174.8607594936707" y="401" width="46" height="24" rx="12" fill="#E7ECF3" stroke="#D2D7DF" stroke-width="1"/>
+<text x="1186.8607594936707" y="417" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Active</text>
+<text x="1280.4303797468351" y="414" font-family="Arial" font-size="12" fill="#2E5496" font-weight="normal" text-anchor="start">...  Edit</text>
+<text x="538" y="444" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="normal" text-anchor="start">Rows 1–6 of ... </text>
+<rect x="1250" y="428" width="150" height="26" rx="6" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="1262" y="445" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">&lt;  1  2  3  ...  &gt;</text>
+</svg>

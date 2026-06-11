@@ -1,0 +1,950 @@
+openapi: 3.0.3
+info:
+  title: Real Estate CRM API
+  version: 1.0.0
+  description: >
+    REST API specification for the Real Estate CRM (frozen Version 1 scope).
+    Portfolio: Antara, Avirat, Dream Homes 2 (Balaghat, MP); Singar City (Raipur, CG).
+    Backend: NestJS + PostgreSQL. Auth: JWT Bearer. All list endpoints are paginated
+    and support project_id / date filtering. This spec maps 1:1 to the frozen schema;
+    no new entities are introduced.
+servers:
+  - url: https://api.crm.example.com/v1
+    description: Production
+  - url: https://staging-api.crm.example.com/v1
+    description: Staging
+tags:
+  - name: Auth
+  - name: Leads
+  - name: Follow-ups
+  - name: Site Visits
+  - name: Bookings
+  - name: Customers
+  - name: Inventory
+  - name: Collections
+  - name: Channel Partners
+  - name: Dashboard
+
+security:
+  - bearerAuth: []
+
+paths:
+  # ---------------- AUTH ----------------
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Authenticate and obtain JWT tokens
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string, format: password, minLength: 8 }
+      responses:
+        '200':
+          description: Tokens issued
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AuthToken' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /auth/refresh:
+    post:
+      tags: [Auth]
+      summary: Exchange a refresh token for a new access token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [refresh_token]
+              properties:
+                refresh_token: { type: string }
+      responses:
+        '200':
+          description: New access token
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AuthToken' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /auth/logout:
+    post:
+      tags: [Auth]
+      summary: Invalidate the current refresh token
+      responses:
+        '204': { description: Logged out }
+  /auth/me:
+    get:
+      tags: [Auth]
+      summary: Current authenticated user (agent/employee + role)
+      responses:
+        '200':
+          description: Current user
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CurrentUser' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  # ---------------- LEADS ----------------
+  /leads:
+    get:
+      tags: [Leads]
+      summary: List leads
+      parameters:
+        - { $ref: '#/components/parameters/projectId' }
+        - { $ref: '#/components/parameters/dateFrom' }
+        - { $ref: '#/components/parameters/dateTo' }
+        - { name: stage, in: query, schema: { type: string }, description: Lead stage code }
+        - { name: status, in: query, schema: { type: string } }
+        - { name: source, in: query, schema: { type: string } }
+        - { name: assigned_agent_id, in: query, schema: { type: integer, format: int64 } }
+        - { $ref: '#/components/parameters/page' }
+        - { $ref: '#/components/parameters/pageSize' }
+      responses:
+        '200':
+          description: Paginated leads
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Page'
+                  - type: object
+                    properties:
+                      data: { type: array, items: { $ref: '#/components/schemas/Lead' } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    post:
+      tags: [Leads]
+      summary: Create a lead (server performs phone-based dedup)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LeadCreate' }
+      responses:
+        '201':
+          description: Lead created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Lead' }
+        '409': { $ref: '#/components/responses/Duplicate' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+  /leads/{id}:
+    parameters: [ { $ref: '#/components/parameters/idPath' } ]
+    get:
+      tags: [Leads]
+      summary: Get a lead
+      responses:
+        '200': { description: Lead, content: { application/json: { schema: { $ref: '#/components/schemas/Lead' } } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+    patch:
+      tags: [Leads]
+      summary: Update a lead
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/LeadUpdate' } } }
+      responses:
+        '200': { description: Updated, content: { application/json: { schema: { $ref: '#/components/schemas/Lead' } } } }
+        '422': { $ref: '#/components/responses/ValidationError' }
+  /leads/{id}/stage:
+    parameters: [ { $ref: '#/components/parameters/idPath' } ]
+    patch:
+      tags: [Leads]
+      summary: Move a lead to a new funnel stage (writes lead_stage_history)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [to_stage]
+              properties:
+                to_stage: { type: string, description: target stage code }
+                remarks: { type: string }
+      responses:
+        '200': { description: Updated, content: { application/json: { schema: { $ref: '#/components/schemas/Lead' } } } }
+  /leads/{id}/assign:
+    parameters: [ { $ref: '#/components/parameters/idPath' } ]
+    post:
+      tags: [Leads]
+      summary: Assign / reassign lead to an agent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [agent_id]
+              properties: { agent_id: { type: integer, format: int64 } }
+      responses:
+        '200': { description: Assigned, content: { application/json: { schema: { $ref: '#/components/schemas/Lead' } } } }
+  /leads/{id}/activities:
+    parameters: [ { $ref: '#/components/parameters/idPath' } ]
+    get:
+      tags: [Leads]
+      summary: List activities for a lead
+      responses:
+        '200': { description: Activities, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Activity' } } } } }
+    post:
+      tags: [Leads]
+      summary: Log an activity (auto-stamps first response on the lead)
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/ActivityCreate' } } }
+      responses:
+        '201': { description: Logged, content: { application/json: { schema: { $ref: '#/components/schemas/Activity' } } } }
+
+  # ---------------- FOLLOW-UPS ----------------
+  /follow-ups:
+    get:
+      tags: [Follow-ups]
+      summary: List follow-ups
+      parameters:
+        - { $ref: '#/components/parameters/projectId' }
+        - { name: agent_id, in: query, schema: { type: integer, format: int64 } }
+        - { name: status, in: query, schema: { type: string } }
+        - { $ref: '#/components/parameters/page' }
+        - { $ref: '#/components/parameters/pageSize' }
+      responses:
+        '200': { description: Follow-ups, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/FollowUp' } } } } }
+    post:
+      tags: [Follow-ups]
+      summary: Schedule a follow-up
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/FollowUpCreate' } } }
+      responses:
+        '201': { description: Scheduled, content: { application/json: { schema: { $ref: '#/components/schemas/FollowUp' } } } }
+  /follow-ups/overdue:
+    get:
+      tags: [Follow-ups]
+      summary: List overdue follow-ups (scheduled in past, still open)
+      parameters: [ { $ref: '#/components/parameters/projectId' } ]
+      responses:
+        '200': { description: Overdue, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/FollowUp' } } } } }
+  /follow-ups/{id}:
+    parameters: [ { $ref: '#/components/parameters/idPath' } ]
+    patch:
+      tags: [Follow-ups]
+      summary: Update a follow-up
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/FollowUpCreate' } } } }
+      responses:
+        '200': { description: Updated, content: { application/json: { schema: { $ref: '#/components/schemas/FollowUp' } } } }
+  /follow-ups/{id}/complete:
+    parameters: [ { $ref: '#/components/parameters/idPath' } ]
+    post:
+      tags: [Follow-ups]
+      summary: Mark follow-up done and optionally schedule the next
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                outcome: { type: string }
+                next_followup_dt: { type: string, format: date-time }
+      responses:
+        '200': { description: Completed, content: { application/json: { schema: { $ref: '#/components/schemas/FollowUp' } } } }
+
+  # ---------------- SITE VISITS ----------------
+  /site-visits:
+    get:
+      tags: [Site Visits]
+      summary: List site visits
+      parameters:
+        - { $ref: '#/components/parameters/projectId' }
+        - { $ref: '#/components/parameters/dateFrom' }
+        - { $ref: '#/components/parameters/dateTo' }
+        - { name: status, in: query, schema: { type: string } }
+        - { $ref: '#/components/parameters/page' }
+        - { $ref: '#/components/parameters/pageSize' }
+      responses:
+        '200': { description: Site visits, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/SiteVisit' } } } } }
+    post:
+      tags: [Site Visits]
+      summary: Schedule a site visit
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/SiteVisitCreate' } } } }
+      responses:
+        '201': { description: Scheduled, content: { application/json: { schema: { $ref: '#/components/schemas/SiteVisit' } } } }
+  /site-visits/{id}:
+    parameters: [ { $ref: '#/components/parameters/idPath' } ]
+    get:
+      tags: [Site Visits]
+      summary: Get a site visit
+      responses:
+        '200': { description: Site visit, content: { application/json: { schema: { $ref: '#/components/schemas/SiteVisit' } } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /site-visits/{id}/status:
+    parameters: [ { $ref: '#/components/parameters/idPath' } ]
+    patch:
+      tags: [Site Visits]
+      summary: Update status (Completed / No-show / Rescheduled / Cancelled)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status: { type: string }
+                actual_date: { type: string, format: date }
+                feedback: { type: string }
+      responses:
+        '200': { description: Updated, content: { application/json: { schema: { $ref: '#/components/schemas/SiteVisit' } } } }
+
+  # ---------------- BOOKINGS ----------------
+  /bookings:
+    get:
+      tags: [Bookings]
+      summary: List bookings
+      parameters:
+        - { $ref: '#/components/parameters/projectId' }
+        - { $ref: '#/components/parameters/dateFrom' }
+        - { $ref: '#/components/parameters/dateTo' }
+        - { name: status, in: query, schema: { type: string } }
+        - { $ref: '#/components/parameters/page' }
+        - { $ref: '#/components/parameters/pageSize' }
+      responses:
+        '200': { description: Bookings, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Booking' } } } } }
+    post:
+      tags: [Bookings]
+      summary: Create a booking (flips unit to Booked, generates payment schedule)
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/BookingCreate' } } } }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/Booking' } } } }
+        '409': { $ref: '#/components/responses/Duplicate' }
+  /bookings/{id}:
+    parameters: [ { $ref: '#/components/parameters/idPath' } ]
+    get:
+      tags: [Bookings]
+      summary: Get a booking
+      responses:
+        '200': { description: Booking, content: { application/json: { schema: { $ref: '#/components/schemas/Booking' } } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /bookings/{id}/status:
+    parameters: [ { $ref: '#/components/parameters/idPath' } ]
+    patch:
+      tags: [Bookings]
+      summary: Change booking status (e.g. cancel — releases unit)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status: { type: string }
+                cancellation_reason: { type: string }
+      responses:
+        '200': { description: Updated, content: { application/json: { schema: { $ref: '#/components/schemas/Booking' } } } }
+  /bookings/{id}/payments:
+    parameters: [ { $ref: '#/components/parameters/idPath' } ]
+    get:
+      tags: [Bookings]
+      summary: Payment schedule for a booking
+      responses:
+        '200': { description: Schedule, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/PaymentSchedule' } } } } }
+
+  # ---------------- CUSTOMERS ----------------
+  /customers:
+    get:
+      tags: [Customers]
+      summary: List customers
+      parameters:
+        - { name: kyc_status, in: query, schema: { type: string } }
+        - { $ref: '#/components/parameters/page' }
+        - { $ref: '#/components/parameters/pageSize' }
+      responses:
+        '200': { description: Customers, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Customer' } } } } }
+    post:
+      tags: [Customers]
+      summary: Create a customer master record
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/CustomerCreate' } } } }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/Customer' } } } }
+        '422': { $ref: '#/components/responses/ValidationError' }
+  /customers/{id}:
+    parameters: [ { $ref: '#/components/parameters/idPath' } ]
+    get:
+      tags: [Customers]
+      summary: Get a customer
+      responses:
+        '200': { description: Customer, content: { application/json: { schema: { $ref: '#/components/schemas/Customer' } } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+    patch:
+      tags: [Customers]
+      summary: Update a customer (KYC, co-applicant, etc.)
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/CustomerCreate' } } } }
+      responses:
+        '200': { description: Updated, content: { application/json: { schema: { $ref: '#/components/schemas/Customer' } } } }
+  /customers/{id}/documents:
+    parameters: [ { $ref: '#/components/parameters/idPath' } ]
+    get:
+      tags: [Customers]
+      summary: Documents attached to a customer
+      responses:
+        '200': { description: Documents, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Document' } } } } }
+
+  # ---------------- INVENTORY ----------------
+  /units:
+    get:
+      tags: [Inventory]
+      summary: List units (inventory)
+      parameters:
+        - { $ref: '#/components/parameters/projectId' }
+        - { name: status, in: query, schema: { type: string }, description: Unit status code }
+        - { name: config, in: query, schema: { type: string } }
+        - { $ref: '#/components/parameters/page' }
+        - { $ref: '#/components/parameters/pageSize' }
+      responses:
+        '200': { description: Units, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Unit' } } } } }
+  /units/{id}/status:
+    parameters: [ { $ref: '#/components/parameters/idPath' } ]
+    patch:
+      tags: [Inventory]
+      summary: Update unit status (Available/Blocked/Hold/Booked/Sold/Registered)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties: { status: { type: string } }
+      responses:
+        '200': { description: Updated, content: { application/json: { schema: { $ref: '#/components/schemas/Unit' } } } }
+  /projects/{id}/inventory-summary:
+    parameters: [ { $ref: '#/components/parameters/idPath' } ]
+    get:
+      tags: [Inventory]
+      summary: Absorption summary by config & status (from vw_inventory_absorption)
+      responses:
+        '200':
+          description: Summary
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    configuration: { type: string }
+                    total_units: { type: integer }
+                    sold_units: { type: integer }
+                    available_units: { type: integer }
+                    absorption_pct: { type: number, format: float }
+  /reservations:
+    get:
+      tags: [Inventory]
+      summary: List reservations (EOI / token holds)
+      parameters: [ { $ref: '#/components/parameters/projectId' }, { name: status, in: query, schema: { type: string } } ]
+      responses:
+        '200': { description: Reservations, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Reservation' } } } } }
+    post:
+      tags: [Inventory]
+      summary: Reserve a unit (sets unit to Hold/Blocked)
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ReservationCreate' } } } }
+      responses:
+        '201': { description: Reserved, content: { application/json: { schema: { $ref: '#/components/schemas/Reservation' } } } }
+        '409': { $ref: '#/components/responses/Duplicate' }
+  /reservations/{id}/status:
+    parameters: [ { $ref: '#/components/parameters/idPath' } ]
+    patch:
+      tags: [Inventory]
+      summary: Update reservation (Converted / Expired / Cancelled)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties: { status: { type: string } }
+      responses:
+        '200': { description: Updated, content: { application/json: { schema: { $ref: '#/components/schemas/Reservation' } } } }
+
+  # ---------------- COLLECTIONS ----------------
+  /collections:
+    get:
+      tags: [Collections]
+      summary: List payment-schedule milestones
+      parameters:
+        - { $ref: '#/components/parameters/projectId' }
+        - { name: status, in: query, schema: { type: string } }
+        - { $ref: '#/components/parameters/page' }
+        - { $ref: '#/components/parameters/pageSize' }
+      responses:
+        '200': { description: Milestones, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/PaymentSchedule' } } } } }
+  /collections/overdue:
+    get:
+      tags: [Collections]
+      summary: Overdue milestones (due date passed, not fully received)
+      parameters: [ { $ref: '#/components/parameters/projectId' } ]
+      responses:
+        '200': { description: Overdue, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/PaymentSchedule' } } } } }
+  /collections/{id}/receipt:
+    parameters: [ { $ref: '#/components/parameters/idPath' } ]
+    post:
+      tags: [Collections]
+      summary: Record a receipt against a milestone (writes collection_ledger)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [received_amount, received_date, mode]
+              properties:
+                received_amount: { type: number, format: double }
+                received_date: { type: string, format: date }
+                mode: { type: string }
+                reference_no: { type: string }
+      responses:
+        '201': { description: Receipt recorded, content: { application/json: { schema: { $ref: '#/components/schemas/LedgerEntry' } } } }
+  /bookings/{id}/ledger:
+    parameters: [ { $ref: '#/components/parameters/idPath' } ]
+    get:
+      tags: [Collections]
+      summary: Collection ledger for a booking (running balance)
+      responses:
+        '200':
+          description: Ledger
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  balance: { type: number, format: double }
+                  entries: { type: array, items: { $ref: '#/components/schemas/LedgerEntry' } }
+
+  # ---------------- CHANNEL PARTNERS ----------------
+  /channel-partners:
+    get:
+      tags: [Channel Partners]
+      summary: List channel partners
+      parameters:
+        - { name: tier, in: query, schema: { type: string } }
+        - { name: status, in: query, schema: { type: string } }
+        - { $ref: '#/components/parameters/page' }
+        - { $ref: '#/components/parameters/pageSize' }
+      responses:
+        '200': { description: Channel partners, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/ChannelPartner' } } } } }
+    post:
+      tags: [Channel Partners]
+      summary: Onboard a channel partner
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ChannelPartnerCreate' } } } }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/ChannelPartner' } } } }
+  /channel-partners/{id}:
+    parameters: [ { $ref: '#/components/parameters/idPath' } ]
+    get:
+      tags: [Channel Partners]
+      summary: Get a channel partner
+      responses:
+        '200': { description: Channel partner, content: { application/json: { schema: { $ref: '#/components/schemas/ChannelPartner' } } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+    patch:
+      tags: [Channel Partners]
+      summary: Update a channel partner (tier, KYC, RM, loyalty)
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ChannelPartnerCreate' } } } }
+      responses:
+        '200': { description: Updated, content: { application/json: { schema: { $ref: '#/components/schemas/ChannelPartner' } } } }
+  /channel-partners/{id}/performance:
+    parameters: [ { $ref: '#/components/parameters/idPath' } ]
+    get:
+      tags: [Channel Partners]
+      summary: CP performance (leads, site visits, bookings, revenue, commission)
+      responses:
+        '200':
+          description: Performance
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  leads: { type: integer }
+                  site_visits: { type: integer }
+                  bookings: { type: integer }
+                  revenue: { type: number, format: double }
+                  commission_payable: { type: number, format: double }
+                  conversion_pct: { type: number, format: float }
+
+  # ---------------- DASHBOARD ----------------
+  /dashboards/{board}:
+    parameters:
+      - name: board
+        in: path
+        required: true
+        schema:
+          type: string
+          enum: [executive, marketing, sales, crm, inventory, collections, channel-partner]
+      - { $ref: '#/components/parameters/projectId' }
+      - { $ref: '#/components/parameters/dateFrom' }
+      - { $ref: '#/components/parameters/dateTo' }
+    get:
+      tags: [Dashboard]
+      summary: KPI payload for a dashboard (server-computed, mirrors the KPI engine)
+      responses:
+        '200':
+          description: KPI summary
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KpiSummary' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    idPath:
+      name: id
+      in: path
+      required: true
+      schema: { type: integer, format: int64 }
+    projectId:
+      name: project_id
+      in: query
+      schema: { type: integer, format: int64 }
+      description: Filter to one project; omit for portfolio
+    dateFrom:
+      name: date_from
+      in: query
+      schema: { type: string, format: date }
+    dateTo:
+      name: date_to
+      in: query
+      schema: { type: string, format: date }
+    page:
+      name: page
+      in: query
+      schema: { type: integer, default: 1, minimum: 1 }
+    pageSize:
+      name: page_size
+      in: query
+      schema: { type: integer, default: 25, minimum: 1, maximum: 200 }
+
+  responses:
+    Unauthorized:
+      description: Missing or invalid token
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    NotFound:
+      description: Resource not found
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    Duplicate:
+      description: Conflict / duplicate (e.g. lead phone already exists, unit already held)
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    ValidationError:
+      description: Field validation failed
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+
+  schemas:
+    Error:
+      type: object
+      properties:
+        statusCode: { type: integer }
+        error: { type: string }
+        message: { type: string }
+        details:
+          type: array
+          items:
+            type: object
+            properties:
+              field: { type: string }
+              issue: { type: string }
+    Page:
+      type: object
+      properties:
+        page: { type: integer }
+        page_size: { type: integer }
+        total: { type: integer }
+        total_pages: { type: integer }
+    AuthToken:
+      type: object
+      properties:
+        access_token: { type: string }
+        refresh_token: { type: string }
+        token_type: { type: string, example: Bearer }
+        expires_in: { type: integer, example: 3600 }
+    CurrentUser:
+      type: object
+      properties:
+        employee_id: { type: integer, format: int64 }
+        agent_id: { type: integer, format: int64, nullable: true }
+        full_name: { type: string }
+        role: { type: string, description: "Role code: ADMIN | SALES_HEAD | SALES_MANAGER | CLOSING | PRESALES | CRM | MARKETING | FINANCE | LEGAL" }
+        department: { type: string }
+    Lead:
+      type: object
+      properties:
+        lead_id: { type: integer, format: int64 }
+        lead_code: { type: string }
+        lead_dt: { type: string, format: date-time }
+        project_id: { type: integer, format: int64 }
+        full_name: { type: string }
+        phone: { type: string }
+        email: { type: string, nullable: true }
+        source: { type: string }
+        campaign_id: { type: integer, format: int64, nullable: true }
+        cp_id: { type: integer, format: int64, nullable: true }
+        stage: { type: string }
+        status: { type: string }
+        score: { type: string, nullable: true }
+        assigned_agent_id: { type: integer, format: int64, nullable: true }
+        first_response_dt: { type: string, format: date-time, nullable: true }
+    LeadCreate:
+      type: object
+      required: [project_id, full_name, phone, source]
+      properties:
+        project_id: { type: integer, format: int64 }
+        full_name: { type: string }
+        phone: { type: string, pattern: '^[0-9]{10}$' }
+        email: { type: string, format: email, nullable: true }
+        source: { type: string }
+        campaign_id: { type: integer, format: int64, nullable: true }
+        cp_id: { type: integer, format: int64, nullable: true }
+        budget: { type: string, nullable: true }
+        config_interest: { type: string, nullable: true }
+    LeadUpdate:
+      type: object
+      properties:
+        full_name: { type: string }
+        email: { type: string, format: email }
+        score: { type: string }
+        budget: { type: string }
+        config_interest: { type: string }
+        lost_reason: { type: string }
+    Activity:
+      type: object
+      properties:
+        activity_id: { type: integer, format: int64 }
+        lead_id: { type: integer, format: int64 }
+        agent_id: { type: integer, format: int64 }
+        activity_type: { type: string }
+        outcome: { type: string }
+        activity_dt: { type: string, format: date-time }
+        next_followup_date: { type: string, format: date, nullable: true }
+        notes: { type: string, nullable: true }
+    ActivityCreate:
+      type: object
+      required: [activity_type]
+      properties:
+        activity_type: { type: string }
+        outcome: { type: string }
+        next_followup_date: { type: string, format: date }
+        notes: { type: string }
+    FollowUp:
+      type: object
+      properties:
+        follow_up_id: { type: integer, format: int64 }
+        lead_id: { type: integer, format: int64 }
+        agent_id: { type: integer, format: int64 }
+        mode: { type: string }
+        scheduled_dt: { type: string, format: date-time }
+        status: { type: string }
+        completed_dt: { type: string, format: date-time, nullable: true }
+        outcome: { type: string, nullable: true }
+        next_followup_dt: { type: string, format: date-time, nullable: true }
+    FollowUpCreate:
+      type: object
+      required: [lead_id, mode, scheduled_dt]
+      properties:
+        lead_id: { type: integer, format: int64 }
+        agent_id: { type: integer, format: int64 }
+        mode: { type: string }
+        scheduled_dt: { type: string, format: date-time }
+        remarks: { type: string }
+    SiteVisit:
+      type: object
+      properties:
+        site_visit_id: { type: integer, format: int64 }
+        sv_code: { type: string }
+        lead_id: { type: integer, format: int64 }
+        project_id: { type: integer, format: int64 }
+        scheduled_date: { type: string, format: date }
+        actual_date: { type: string, format: date, nullable: true }
+        status: { type: string }
+        host_agent_id: { type: integer, format: int64, nullable: true }
+        is_revisit: { type: boolean }
+    SiteVisitCreate:
+      type: object
+      required: [lead_id, project_id, scheduled_date]
+      properties:
+        lead_id: { type: integer, format: int64 }
+        project_id: { type: integer, format: int64 }
+        scheduled_date: { type: string, format: date }
+        host_agent_id: { type: integer, format: int64 }
+        cp_id: { type: integer, format: int64 }
+    Booking:
+      type: object
+      properties:
+        booking_id: { type: integer, format: int64 }
+        booking_code: { type: string }
+        lead_id: { type: integer, format: int64, nullable: true }
+        customer_id: { type: integer, format: int64, nullable: true }
+        unit_id: { type: integer, format: int64 }
+        project_id: { type: integer, format: int64 }
+        booking_date: { type: string, format: date }
+        booking_amount: { type: number, format: double }
+        agreement_value: { type: number, format: double }
+        discount_amount: { type: number, format: double }
+        sales_agent_id: { type: integer, format: int64, nullable: true }
+        cp_id: { type: integer, format: int64, nullable: true }
+        status: { type: string }
+    BookingCreate:
+      type: object
+      required: [unit_id, project_id, booking_date, booking_amount, agreement_value]
+      properties:
+        lead_id: { type: integer, format: int64 }
+        customer_id: { type: integer, format: int64 }
+        unit_id: { type: integer, format: int64 }
+        project_id: { type: integer, format: int64 }
+        booking_date: { type: string, format: date }
+        booking_amount: { type: number, format: double, minimum: 0 }
+        agreement_value: { type: number, format: double, minimum: 0 }
+        discount_amount: { type: number, format: double, minimum: 0 }
+        payment_plan: { type: string }
+        sales_agent_id: { type: integer, format: int64 }
+        cp_id: { type: integer, format: int64 }
+    Customer:
+      type: object
+      properties:
+        customer_id: { type: integer, format: int64 }
+        customer_code: { type: string }
+        full_name: { type: string }
+        phone: { type: string }
+        email: { type: string, nullable: true }
+        category: { type: string, nullable: true }
+        kyc_status: { type: string }
+        city: { type: string, nullable: true }
+        co_applicant_name: { type: string, nullable: true }
+    CustomerCreate:
+      type: object
+      required: [full_name, phone]
+      properties:
+        full_name: { type: string }
+        phone: { type: string, pattern: '^[0-9]{10}$' }
+        email: { type: string, format: email }
+        category: { type: string }
+        kyc_status: { type: string }
+        pan: { type: string, pattern: '^[A-Z]{5}[0-9]{4}[A-Z]$' }
+        city: { type: string }
+        co_applicant_name: { type: string }
+        co_applicant_phone: { type: string, pattern: '^[0-9]{10}$' }
+    Unit:
+      type: object
+      properties:
+        unit_id: { type: integer, format: int64 }
+        unit_code: { type: string }
+        project_id: { type: integer, format: int64 }
+        tower_id: { type: integer, format: int64, nullable: true }
+        configuration: { type: string }
+        carpet_area: { type: number, format: float }
+        total_price: { type: number, format: double }
+        status: { type: string }
+    Reservation:
+      type: object
+      properties:
+        reservation_id: { type: integer, format: int64 }
+        reservation_code: { type: string }
+        unit_id: { type: integer, format: int64 }
+        lead_id: { type: integer, format: int64, nullable: true }
+        customer_id: { type: integer, format: int64, nullable: true }
+        status: { type: string }
+        token_amount: { type: number, format: double }
+        expiry_dt: { type: string, format: date-time, nullable: true }
+    ReservationCreate:
+      type: object
+      required: [unit_id]
+      properties:
+        unit_id: { type: integer, format: int64 }
+        lead_id: { type: integer, format: int64 }
+        customer_id: { type: integer, format: int64 }
+        token_amount: { type: number, format: double, minimum: 0 }
+        expiry_dt: { type: string, format: date-time }
+    PaymentSchedule:
+      type: object
+      properties:
+        payment_id: { type: integer, format: int64 }
+        booking_id: { type: integer, format: int64 }
+        milestone_name: { type: string }
+        due_date: { type: string, format: date }
+        due_amount: { type: number, format: double }
+        received_date: { type: string, format: date, nullable: true }
+        received_amount: { type: number, format: double }
+        status: { type: string }
+    LedgerEntry:
+      type: object
+      properties:
+        ledger_id: { type: integer, format: int64 }
+        ledger_code: { type: string }
+        booking_id: { type: integer, format: int64 }
+        payment_id: { type: integer, format: int64, nullable: true }
+        entry_type: { type: string }
+        entry_date: { type: string, format: date }
+        amount: { type: number, format: double }
+        mode: { type: string, nullable: true }
+        reference_no: { type: string, nullable: true }
+    Document:
+      type: object
+      properties:
+        document_id: { type: integer, format: int64 }
+        doc_code: { type: string }
+        entity_type: { type: string }
+        entity_id: { type: integer, format: int64 }
+        doc_type: { type: string }
+        status: { type: string }
+        file_url: { type: string, nullable: true }
+    ChannelPartner:
+      type: object
+      properties:
+        cp_id: { type: integer, format: int64 }
+        cp_code: { type: string }
+        cp_name: { type: string }
+        firm_name: { type: string, nullable: true }
+        tier: { type: string }
+        relationship_mgr_id: { type: integer, format: int64, nullable: true }
+        commission_pct: { type: number, format: float }
+        kyc_status: { type: string }
+        loyalty_points: { type: integer }
+        status: { type: string }
+    ChannelPartnerCreate:
+      type: object
+      required: [cp_name, phone]
+      properties:
+        cp_name: { type: string }
+        firm_name: { type: string }
+        phone: { type: string, pattern: '^[0-9]{10}$' }
+        email: { type: string, format: email }
+        tier: { type: string }
+        relationship_mgr_id: { type: integer, format: int64 }
+        commission_pct: { type: number, format: float, minimum: 0 }
+        pan: { type: string }
+        gst_no: { type: string }
+    KpiSummary:
+      type: object
+      description: Server-computed KPI payload mirroring the KPI catalog
+      properties:
+        board: { type: string }
+        project_id: { type: integer, format: int64, nullable: true }
+        period: { type: string }
+        kpis:
+          type: array
+          items:
+            type: object
+            properties:
+              key: { type: string, example: lead_to_booking_pct }
+              label: { type: string, example: Lead to Booking % }
+              value: { type: number }
+              format: { type: string, enum: [number, currency, percent, duration] }
+              target: { type: number, nullable: true }

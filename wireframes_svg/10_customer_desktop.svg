@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Arial">
+<rect x="0" y="0" width="1440" height="900" fill="#FFFFFF"/>
+<rect x="0" y="0" width="232" height="900" rx="0" fill="#1F3864"/>
+<text x="24" y="38" font-family="Arial" font-size="16" fill="#FFFFFF" font-weight="bold" text-anchor="start">RealEstate CRM</text>
+<line x1="16" y1="56" x2="216" y2="56" stroke="#3A5285" stroke-width="1"/>
+<text x="28" y="88" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Dashboard</text>
+<text x="28" y="128" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Leads</text>
+<text x="28" y="168" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Follow-Up</text>
+<text x="28" y="208" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Site Visit</text>
+<text x="28" y="248" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Inventory</text>
+<text x="28" y="288" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Reservation</text>
+<text x="28" y="328" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Booking</text>
+<rect x="12" y="346" width="208" height="34" rx="6" fill="#33508A"/>
+<text x="28" y="368" font-family="Arial" font-size="13" fill="#FFFFFF" font-weight="bold" text-anchor="start">Customer 360</text>
+<text x="28" y="408" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Collections</text>
+<text x="28" y="448" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Channel Partner</text>
+<text x="28" y="488" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Reports</text>
+<text x="28" y="528" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Settings</text>
+<rect x="232" y="0" width="1208" height="56" rx="0" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="256" y="35" font-family="Arial" font-size="18" fill="#3A4252" font-weight="bold" text-anchor="start">Customer 360</text>
+<rect x="1140" y="12" width="180" height="32" rx="16" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="1152" y="33" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="start">Search...</text>
+<circle cx="1350" cy="28" r="16" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="1376" y="33" font-family="Arial" font-size="12" fill="#3A4252" font-weight="normal" text-anchor="start">Nishant v</text>
+<rect x="256" y="80" width="1160" height="76" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<circle cx="300" cy="118" r="24" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="338" y="112" font-family="Arial" font-size="18" fill="#3A4252" font-weight="bold" text-anchor="start">Sneha Sharma</text>
+<text x="338" y="134" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="start">CUST-1042 · Balaghat · End User</text>
+<rect x="586" y="104" width="110" height="24" rx="12" fill="#D6EAD9" stroke="#D2D7DF" stroke-width="1"/>
+<text x="598" y="120" font-family="Arial" font-size="11" fill="#2E7D32" font-weight="normal" text-anchor="start">KYC: Verified</text>
+<rect x="256.0" y="172" width="278.0" height="76" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<rect x="256.0" y="172" width="4" height="76" rx="0" fill="#1F3864"/>
+<text x="272.0" y="198" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">UNITS OWNED</text>
+<text x="272.0" y="224" font-family="Arial" font-size="22" fill="#3A4252" font-weight="bold" text-anchor="start">1</text>
+<rect x="550.0" y="172" width="278.0" height="76" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<rect x="550.0" y="172" width="4" height="76" rx="0" fill="#2E5496"/>
+<text x="566.0" y="198" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">TOTAL VALUE</text>
+<text x="566.0" y="224" font-family="Arial" font-size="22" fill="#3A4252" font-weight="bold" text-anchor="start">Rs 46.0 L</text>
+<rect x="844.0" y="172" width="278.0" height="76" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<rect x="844.0" y="172" width="4" height="76" rx="0" fill="#2E7D32"/>
+<text x="860.0" y="198" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">PAID</text>
+<text x="860.0" y="224" font-family="Arial" font-size="22" fill="#3A4252" font-weight="bold" text-anchor="start">Rs 12.8 L</text>
+<rect x="1138.0" y="172" width="278.0" height="76" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<rect x="1138.0" y="172" width="4" height="76" rx="0" fill="#C0392B"/>
+<text x="1154.0" y="198" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">OUTSTANDING</text>
+<text x="1154.0" y="224" font-family="Arial" font-size="22" fill="#3A4252" font-weight="bold" text-anchor="start">Rs 33.2 L</text>
+<rect x="256" y="264" width="1160" height="420" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="272" y="288" font-family="Arial" font-size="13" fill="#3A4252" font-weight="bold" text-anchor="start">Customer 360</text>
+<line x1="256" y1="300" x2="1416" y2="300" stroke="#EDEFF3" stroke-width="1"/>
+<text x="329.5" y="328" font-family="Arial" font-size="12" fill="#1F3864" font-weight="bold" text-anchor="middle">Profile / KYC</text>
+<rect x="272" y="336" width="115" height="3" rx="0" fill="#1F3864"/>
+<text x="435.0" y="328" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="middle">Bookings</text>
+<text x="554.5" y="328" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="middle">Payments / Ledger</text>
+<text x="677.5" y="328" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="middle">Documents</text>
+<text x="758.5" y="328" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="middle">Legal</text>
+<text x="832.5" y="328" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="middle">Support</text>
+<text x="917.0" y="328" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="middle">WhatsApp</text>
+<line x1="272" y1="339" x2="1400" y2="339" stroke="#D2D7DF" stroke-width="1"/>
+<text x="272.0" y="376" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Full Name</text>
+<rect x="272.0" y="382" width="270.0" height="32" rx="6" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="282.0" y="403" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="start"></text>
+<text x="566.0" y="376" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Phone</text>
+<rect x="566.0" y="382" width="270.0" height="32" rx="6" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="576.0" y="403" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="start"></text>
+<text x="272.0" y="440" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Email</text>
+<rect x="272.0" y="446" width="270.0" height="32" rx="6" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="282.0" y="467" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="start"></text>
+<text x="566.0" y="440" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">PAN</text>
+<rect x="566.0" y="446" width="270.0" height="32" rx="6" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="576.0" y="467" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="start"></text>
+<text x="272.0" y="504" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Address</text>
+<rect x="272.0" y="510" width="270.0" height="32" rx="6" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="282.0" y="531" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="start"></text>
+<text x="566.0" y="504" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Co-applicant</text>
+<rect x="566.0" y="510" width="270.0" height="32" rx="6" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="576.0" y="531" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="start"></text>
+<rect x="894.0" y="350" width="487.2" height="300" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="910.0" y="374" font-family="Arial" font-size="13" fill="#3A4252" font-weight="bold" text-anchor="start">Documents &amp; KYC</text>
+<line x1="894.0" y1="386" x2="1381.2" y2="386" stroke="#EDEFF3" stroke-width="1"/>
+<text x="910.0" y="398" font-family="Arial" font-size="12" fill="#3A4252" font-weight="normal" text-anchor="start">PAN Card — Verified</text>
+<rect x="1291.2" y="384" width="60" height="24" rx="12" fill="#E7ECF3" stroke="#D2D7DF" stroke-width="1"/>
+<text x="1303.2" y="400" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">OK</text>
+<text x="910.0" y="438" font-family="Arial" font-size="12" fill="#3A4252" font-weight="normal" text-anchor="start">Aadhaar — Verified</text>
+<rect x="1291.2" y="424" width="60" height="24" rx="12" fill="#E7ECF3" stroke="#D2D7DF" stroke-width="1"/>
+<text x="1303.2" y="440" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">OK</text>
+<text x="910.0" y="478" font-family="Arial" font-size="12" fill="#3A4252" font-weight="normal" text-anchor="start">Booking Form — Received</text>
+<rect x="1291.2" y="464" width="60" height="24" rx="12" fill="#E7ECF3" stroke="#D2D7DF" stroke-width="1"/>
+<text x="1303.2" y="480" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">OK</text>
+<text x="910.0" y="518" font-family="Arial" font-size="12" fill="#3A4252" font-weight="normal" text-anchor="start">Agreement — Pending</text>
+<rect x="1291.2" y="504" width="60" height="24" rx="12" fill="#E7ECF3" stroke="#D2D7DF" stroke-width="1"/>
+<text x="1303.2" y="520" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">OK</text>
+</svg>

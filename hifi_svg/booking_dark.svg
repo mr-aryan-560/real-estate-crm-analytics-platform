@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1080" viewBox="0 0 1440 1080" font-family="Inter, Roboto, Helvetica, Arial, sans-serif">
+<rect width="1440" height="1080" fill="#0E1620"/>
+<rect x="0" y="0" width="248" height="1080" rx="0" fill="#0B1521"/>
+<rect x="24" y="26" width="30" height="30" rx="8" fill="#D9B45F"/>
+<g transform="translate(28,30) scale(0.9166666666666666)" fill="none" stroke="#15314B" stroke-width="2.07" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1"/><line x1="9" y1="7" x2="9" y2="7.1"/><line x1="15" y1="7" x2="15" y2="7.1"/><line x1="9" y1="11" x2="9" y2="11.1"/><line x1="15" y1="11" x2="15" y2="11.1"/><line x1="10" y1="21" x2="14" y2="21"/></g>
+<text x="64" y="40" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" font-weight="800" text-anchor="start">EstateCRM</text>
+<text x="64" y="55" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#8FA2B8" font-weight="400" text-anchor="start">Balaghat · Raipur</text>
+<g transform="translate(30,100) scale(0.75)" fill="none" stroke="#8FA2B8" stroke-width="2.53" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="9"/><line x1="18" y1="20" x2="18" y2="5"/></g>
+<text x="60" y="114" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#8FA2B8" font-weight="500" text-anchor="start">Dashboard</text>
+<g transform="translate(30,146) scale(0.75)" fill="none" stroke="#8FA2B8" stroke-width="2.53" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></g>
+<text x="60" y="160" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#8FA2B8" font-weight="500" text-anchor="start">Leads</text>
+<g transform="translate(30,192) scale(0.75)" fill="none" stroke="#8FA2B8" stroke-width="2.53" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></g>
+<text x="60" y="206" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#8FA2B8" font-weight="500" text-anchor="start">Lead Detail</text>
+<g transform="translate(30,238) scale(0.75)" fill="none" stroke="#8FA2B8" stroke-width="2.53" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1"/><line x1="9" y1="7" x2="9" y2="7.1"/><line x1="15" y1="7" x2="15" y2="7.1"/><line x1="9" y1="11" x2="9" y2="11.1"/><line x1="15" y1="11" x2="15" y2="11.1"/><line x1="10" y1="21" x2="14" y2="21"/></g>
+<text x="60" y="252" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#8FA2B8" font-weight="500" text-anchor="start">Customer 360</text>
+<g transform="translate(30,284) scale(0.75)" fill="none" stroke="#8FA2B8" stroke-width="2.53" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></g>
+<text x="60" y="298" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#8FA2B8" font-weight="500" text-anchor="start">Inventory</text>
+<rect x="14" y="322" width="220" height="40" rx="10" fill="#1C3454"/>
+<rect x="14" y="322" width="3" height="40" rx="2" fill="#D9B45F"/>
+<g transform="translate(30,330) scale(0.75)" fill="none" stroke="#FFFFFF" stroke-width="2.53" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></g>
+<text x="60" y="344" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="start">Booking</text>
+<g transform="translate(30,376) scale(0.75)" fill="none" stroke="#8FA2B8" stroke-width="2.53" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><circle cx="17" cy="14.5" r="1.4"/></g>
+<text x="60" y="390" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#8FA2B8" font-weight="500" text-anchor="start">Collections</text>
+<g transform="translate(30,422) scale(0.75)" fill="none" stroke="#8FA2B8" stroke-width="2.53" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></g>
+<text x="60" y="436" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#8FA2B8" font-weight="500" text-anchor="start">Site Visits</text>
+<g transform="translate(30,468) scale(0.75)" fill="none" stroke="#8FA2B8" stroke-width="2.53" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></g>
+<text x="60" y="482" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#8FA2B8" font-weight="500" text-anchor="start">Channel Partner</text>
+<g transform="translate(30,514) scale(0.75)" fill="none" stroke="#8FA2B8" stroke-width="2.53" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="9"/><line x1="18" y1="20" x2="18" y2="5"/></g>
+<text x="60" y="528" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#8FA2B8" font-weight="500" text-anchor="start">Reports</text>
+<g transform="translate(30,560) scale(0.75)" fill="none" stroke="#8FA2B8" stroke-width="2.53" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 0 1-4 0v-.1A1.6 1.6 0 0 0 6.8 19l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 4 13.6H4a2 2 0 0 1 0-4h.1A1.6 1.6 0 0 0 5 6.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 10 4.6V4a2 2 0 0 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 0 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></g>
+<text x="60" y="574" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#8FA2B8" font-weight="500" text-anchor="start">Settings</text>
+<line x1="20" y1="608" x2="228" y2="608" stroke="#1C3454" stroke-width="1"/>
+<circle cx="36" cy="642" r="15" fill="#D9B45F"/>
+<text x="36" y="647.1" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="12.0" fill="#FFFFFF" font-weight="700" text-anchor="middle">NP</text>
+<text x="60" y="640" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="start">Nishant P.</text>
+<text x="60" y="656" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#8FA2B8" font-weight="400" text-anchor="start">Admin</text>
+<rect x="248" y="0" width="1192" height="68" rx="0" fill="#18222F" stroke="#2A3848" stroke-width="1"/>
+<text x="276" y="38" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="20" fill="#E7ECF3" font-weight="800" text-anchor="start">New Booking</text>
+<text x="276" y="56" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#93A1B5" font-weight="400" text-anchor="start">Create a booking · Antara</text>
+<rect x="970" y="16" width="250" height="36" rx="18" fill="#1E2A3A" stroke="#2A3848" stroke-width="1"/>
+<g transform="translate(982,24) scale(0.75)" fill="none" stroke="#93A1B5" stroke-width="2.53" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></g>
+<text x="1010" y="39" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#93A1B5" font-weight="400" text-anchor="start">Search…</text>
+<rect x="1240" y="16" width="56" height="36" rx="18" fill="#1E2A3A" stroke="#2A3848" stroke-width="1"/>
+<circle cx="1256" cy="34" r="7" fill="#D9B45F"/>
+<circle cx="1274" cy="34" r="7" fill="#5AA0E6"/>
+<g transform="translate(1312,24) scale(0.8333333333333334)" fill="none" stroke="#93A1B5" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></g>
+<circle cx="1326" cy="26" r="4" fill="#F0626C"/>
+<circle cx="1354" cy="34" r="16" fill="#D9B45F"/>
+<text x="1354" y="39.44" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="12.8" fill="#FFFFFF" font-weight="700" text-anchor="middle">NP</text>
+<text x="1378" y="38" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#E7ECF3" font-weight="700" text-anchor="start">Nishant </text>
+<g transform="translate(1410,26) scale(0.6666666666666666)" fill="none" stroke="#93A1B5" stroke-width="2.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></g>
+<rect x="276" y="95" width="704.32" height="640" rx="14" fill="#000000" opacity="0.35"/>
+<rect x="276" y="92" width="704.32" height="640" rx="14" fill="#18222F" stroke="#2A3848" stroke-width="1"/>
+<text x="294" y="118" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#E7ECF3" font-weight="700" text-anchor="start">Booking Details</text>
+<text x="294" y="142" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#93A1B5" font-weight="800" text-anchor="start">UNIT SELECTION</text>
+<text x="294" y="160" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#93A1B5" font-weight="700" text-anchor="start">Project</text>
+<rect x="294" y="168" width="324.16" height="42" rx="9" fill="#1E2A3A" stroke="#2A3848" stroke-width="1"/>
+<text x="308" y="194" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#E7ECF3" font-weight="600" text-anchor="start">Antara</text>
+<g transform="translate(590.1600000000001,180) scale(0.6666666666666666)" fill="none" stroke="#93A1B5" stroke-width="2.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></g>
+<text x="638.1600000000001" y="160" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#93A1B5" font-weight="700" text-anchor="start">Unit (Available)</text>
+<rect x="638.1600000000001" y="168" width="324.16" height="42" rx="9" fill="#1E2A3A" stroke="#2A3848" stroke-width="1"/>
+<text x="652.1600000000001" y="194" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#E7ECF3" font-weight="600" text-anchor="start">ANT-A-1203 · 2BHK</text>
+<g transform="translate(934.3200000000002,180) scale(0.6666666666666666)" fill="none" stroke="#93A1B5" stroke-width="2.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></g>
+<text x="294" y="232" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#93A1B5" font-weight="800" text-anchor="start">CUSTOMER</text>
+<text x="294" y="250" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#93A1B5" font-weight="700" text-anchor="start">Customer / Lead</text>
+<rect x="294" y="258" width="324.16" height="42" rx="9" fill="#1E2A3A" stroke="#2A3848" stroke-width="1"/>
+<text x="308" y="284" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#E7ECF3" font-weight="600" text-anchor="start">Rahul Patel (L-10245)</text>
+<g transform="translate(590.1600000000001,270) scale(0.6666666666666666)" fill="none" stroke="#93A1B5" stroke-width="2.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></g>
+<text x="638.1600000000001" y="250" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#93A1B5" font-weight="700" text-anchor="start">Booking Date</text>
+<rect x="638.1600000000001" y="258" width="324.16" height="42" rx="9" fill="#1E2A3A" stroke="#2A3848" stroke-width="1"/>
+<text x="652.1600000000001" y="284" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#E7ECF3" font-weight="600" text-anchor="start">11 Jun 2026</text>
+<text x="294" y="322" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#93A1B5" font-weight="700" text-anchor="start">Payment Plan</text>
+<rect x="294" y="330" width="324.16" height="42" rx="9" fill="#1E2A3A" stroke="#2A3848" stroke-width="1"/>
+<text x="308" y="356" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#E7ECF3" font-weight="600" text-anchor="start">Construction Linked</text>
+<g transform="translate(590.1600000000001,342) scale(0.6666666666666666)" fill="none" stroke="#93A1B5" stroke-width="2.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></g>
+<text x="638.1600000000001" y="322" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#93A1B5" font-weight="700" text-anchor="start">Sales Agent</text>
+<rect x="638.1600000000001" y="330" width="324.16" height="42" rx="9" fill="#1E2A3A" stroke="#2A3848" stroke-width="1"/>
+<text x="652.1600000000001" y="356" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#E7ECF3" font-weight="600" text-anchor="start">Ramesh M.</text>
+<g transform="translate(934.3200000000002,342) scale(0.6666666666666666)" fill="none" stroke="#93A1B5" stroke-width="2.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></g>
+<text x="294" y="394" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#93A1B5" font-weight="800" text-anchor="start">PRICING</text>
+<text x="294" y="412" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#93A1B5" font-weight="700" text-anchor="start">Agreement Value</text>
+<rect x="294" y="420" width="324.16" height="42" rx="9" fill="#1E2A3A" stroke="#2A3848" stroke-width="1"/>
+<text x="308" y="446" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#E7ECF3" font-weight="600" text-anchor="start">Rs 46,00,000</text>
+<text x="638.1600000000001" y="412" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#93A1B5" font-weight="700" text-anchor="start">Discount</text>
+<rect x="638.1600000000001" y="420" width="324.16" height="42" rx="9" fill="#1E2A3A" stroke="#2A3848" stroke-width="1"/>
+<text x="652.1600000000001" y="446" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#E7ECF3" font-weight="600" text-anchor="start">Rs 50,000</text>
+<text x="294" y="484" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#93A1B5" font-weight="700" text-anchor="start">Booking Amount (10%)</text>
+<rect x="294" y="492" width="324.16" height="42" rx="9" fill="#1E2A3A" stroke="#2A3848" stroke-width="1"/>
+<text x="308" y="518" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#E7ECF3" font-weight="600" text-anchor="start">Rs 4,60,000</text>
+<text x="638.1600000000001" y="484" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#93A1B5" font-weight="700" text-anchor="start">Channel Partner</text>
+<rect x="638.1600000000001" y="492" width="324.16" height="42" rx="9" fill="#1E2A3A" stroke="#2A3848" stroke-width="1"/>
+<text x="652.1600000000001" y="518" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#93A1B5" font-weight="500" text-anchor="start">— None —</text>
+<g transform="translate(934.3200000000002,504) scale(0.6666666666666666)" fill="none" stroke="#93A1B5" stroke-width="2.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></g>
+<rect x="996.32" y="95" width="415.67999999999995" height="640" rx="14" fill="#000000" opacity="0.35"/>
+<rect x="996.32" y="92" width="415.67999999999995" height="640" rx="14" fill="#18222F" stroke="#2A3848" stroke-width="1"/>
+<text x="1014.32" y="118" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#E7ECF3" font-weight="700" text-anchor="start">Summary</text>
+<rect x="1014.32" y="142" width="379.67999999999995" height="86" rx="10" fill="#1E2A3A" stroke="#2A3848" stroke-width="1"/>
+<g transform="translate(1030.3200000000002,160) scale(1.1666666666666667)" fill="none" stroke="#5AA0E6" stroke-width="1.63" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1"/><line x1="9" y1="7" x2="9" y2="7.1"/><line x1="15" y1="7" x2="15" y2="7.1"/><line x1="9" y1="11" x2="9" y2="11.1"/><line x1="15" y1="11" x2="15" y2="11.1"/><line x1="10" y1="21" x2="14" y2="21"/></g>
+<text x="1070.3200000000002" y="166" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#E7ECF3" font-weight="800" text-anchor="start">ANT-A-1203</text>
+<text x="1070.3200000000002" y="188" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#93A1B5" font-weight="400" text-anchor="start">2 BHK · 645 sqft · Floor 12</text>
+<rect x="1070.3200000000002" y="198" width="81.4" height="22" rx="11" fill="#16293F"/>
+<circle cx="1082.3200000000002" cy="209" r="3" fill="#5AA0E6"/>
+<text x="1090.3200000000002" y="213" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#5AA0E6" font-weight="700" text-anchor="start">Available</text>
+<text x="1014.32" y="248" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#93A1B5" font-weight="500" text-anchor="start">List Price</text>
+<text x="1394.0" y="248" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#E7ECF3" font-weight="600" text-anchor="end">Rs 46,50,000</text>
+<text x="1014.32" y="282" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#93A1B5" font-weight="500" text-anchor="start">Discount</text>
+<text x="1394.0" y="282" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#E7ECF3" font-weight="600" text-anchor="end">– Rs 50,000</text>
+<line x1="1014.32" y1="300" x2="1394.0" y2="300" stroke="#2A3848" stroke-width="1"/>
+<text x="1014.32" y="316" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#E7ECF3" font-weight="700" text-anchor="start">Agreement Value</text>
+<text x="1394.0" y="316" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#E7ECF3" font-weight="800" text-anchor="end">Rs 46,00,000</text>
+<text x="1014.32" y="350" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#E7ECF3" font-weight="700" text-anchor="start">Booking Amount</text>
+<text x="1394.0" y="350" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#E7ECF3" font-weight="800" text-anchor="end">Rs 4,60,000</text>
+<line x1="1014.32" y1="368" x2="1394.0" y2="368" stroke="#2A3848" stroke-width="1"/>
+<text x="1014.32" y="384" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#93A1B5" font-weight="500" text-anchor="start">Balance Due</text>
+<text x="1394.0" y="384" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#E7ECF3" font-weight="600" text-anchor="end">Rs 41,40,000</text>
+<rect x="1014.32" y="496" width="379.67999999999995" height="38" rx="9" fill="#3E6DA3"/>
+<g transform="translate(1030.3200000000002,506.0) scale(0.7083333333333334)" fill="none" stroke="#FFFFFF" stroke-width="2.68" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></g>
+<text x="1215.16" y="520.0" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="middle">Create Booking</text>
+<rect x="1014.32" y="544" width="379.67999999999995" height="38" rx="9" fill="#18222F" stroke="#2A3848" stroke-width="1"/>
+<text x="1204.16" y="568.0" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#E7ECF3" font-weight="700" text-anchor="middle">Save as Draft</text>
+<text x="1014.32" y="606" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#93A1B5" font-weight="400" text-anchor="start">On create: unit &gt; Booked,</text>
+<text x="1014.32" y="624" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#93A1B5" font-weight="400" text-anchor="start">payment schedule generated,</text>
+<text x="1014.32" y="642" font-family="Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#93A1B5" font-weight="400" text-anchor="start">incentive auto-computed.</text>
+</svg>

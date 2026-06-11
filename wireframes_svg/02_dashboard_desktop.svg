@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="940" viewBox="0 0 1440 940" font-family="Arial">
+<rect x="0" y="0" width="1440" height="940" fill="#FFFFFF"/>
+<rect x="0" y="0" width="232" height="940" rx="0" fill="#1F3864"/>
+<text x="24" y="38" font-family="Arial" font-size="16" fill="#FFFFFF" font-weight="bold" text-anchor="start">RealEstate CRM</text>
+<line x1="16" y1="56" x2="216" y2="56" stroke="#3A5285" stroke-width="1"/>
+<rect x="12" y="66" width="208" height="34" rx="6" fill="#33508A"/>
+<text x="28" y="88" font-family="Arial" font-size="13" fill="#FFFFFF" font-weight="bold" text-anchor="start">Dashboard</text>
+<text x="28" y="128" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Leads</text>
+<text x="28" y="168" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Follow-Up</text>
+<text x="28" y="208" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Site Visit</text>
+<text x="28" y="248" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Inventory</text>
+<text x="28" y="288" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Reservation</text>
+<text x="28" y="328" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Booking</text>
+<text x="28" y="368" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Customer 360</text>
+<text x="28" y="408" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Collections</text>
+<text x="28" y="448" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Channel Partner</text>
+<text x="28" y="488" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Reports</text>
+<text x="28" y="528" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Settings</text>
+<rect x="232" y="0" width="1208" height="56" rx="0" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="256" y="35" font-family="Arial" font-size="18" fill="#3A4252" font-weight="bold" text-anchor="start">Dashboard</text>
+<rect x="1140" y="12" width="180" height="32" rx="16" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="1152" y="33" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="start">Search...</text>
+<circle cx="1350" cy="28" r="16" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="1376" y="33" font-family="Arial" font-size="12" fill="#3A4252" font-weight="normal" text-anchor="start">Nishant v</text>
+<rect x="256" y="80" width="1160" height="52" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<rect x="272" y="92" width="110.80000000000001" height="28" rx="6" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="282" y="110" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Project: All  v</text>
+<rect x="392.8" y="92" width="149.2" height="28" rx="6" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="402.8" y="110" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Period: This Month  v</text>
+<rect x="552.0" y="92" width="91.6" height="28" rx="6" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="562.0" y="110" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Compare v  v</text>
+<rect x="1326.8" y="90" width="73.2" height="32" rx="6" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="1363.3999999999999" y="111" font-family="Arial" font-size="12" fill="#3A4252" font-weight="bold" text-anchor="middle">Export</text>
+<rect x="256.0" y="148" width="180.0" height="76" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<rect x="256.0" y="148" width="4" height="76" rx="0" fill="#1F3864"/>
+<text x="272.0" y="174" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">LEADS</text>
+<text x="272.0" y="200" font-family="Arial" font-size="22" fill="#3A4252" font-weight="bold" text-anchor="start">520</text>
+<text x="272.0" y="216" font-family="Arial" font-size="10" fill="#8A93A2" font-weight="normal" text-anchor="start">+8% MoM</text>
+<rect x="452.0" y="148" width="180.0" height="76" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<rect x="452.0" y="148" width="4" height="76" rx="0" fill="#2E7D32"/>
+<text x="468.0" y="174" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">CPL</text>
+<text x="468.0" y="200" font-family="Arial" font-size="22" fill="#3A4252" font-weight="bold" text-anchor="start">Rs 1,180</text>
+<text x="468.0" y="216" font-family="Arial" font-size="10" fill="#8A93A2" font-weight="normal" text-anchor="start">-5%</text>
+<rect x="648.0" y="148" width="180.0" height="76" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<rect x="648.0" y="148" width="4" height="76" rx="0" fill="#2E5496"/>
+<text x="664.0" y="174" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">SITE VISITS</text>
+<text x="664.0" y="200" font-family="Arial" font-size="22" fill="#3A4252" font-weight="bold" text-anchor="start">67</text>
+<rect x="844.0" y="148" width="180.0" height="76" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<rect x="844.0" y="148" width="4" height="76" rx="0" fill="#B8860B"/>
+<text x="860.0" y="174" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">NET BOOKINGS</text>
+<text x="860.0" y="200" font-family="Arial" font-size="22" fill="#3A4252" font-weight="bold" text-anchor="start">18</text>
+<text x="860.0" y="216" font-family="Arial" font-size="10" fill="#8A93A2" font-weight="normal" text-anchor="start">vs 22 tgt</text>
+<rect x="1040.0" y="148" width="180.0" height="76" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<rect x="1040.0" y="148" width="4" height="76" rx="0" fill="#1F3864"/>
+<text x="1056.0" y="174" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">BOOKING VALUE</text>
+<text x="1056.0" y="200" font-family="Arial" font-size="22" fill="#3A4252" font-weight="bold" text-anchor="start">Rs 7.9 Cr</text>
+<rect x="1236.0" y="148" width="180.0" height="76" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<rect x="1236.0" y="148" width="4" height="76" rx="0" fill="#C0392B"/>
+<text x="1252.0" y="174" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">COLLECTION %</text>
+<text x="1252.0" y="200" font-family="Arial" font-size="22" fill="#3A4252" font-weight="bold" text-anchor="start">78%</text>
+<text x="1252.0" y="216" font-family="Arial" font-size="10" fill="#8A93A2" font-weight="normal" text-anchor="start">&lt;90% tgt</text>
+<rect x="256" y="240" width="572.0" height="250" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="272" y="264" font-family="Arial" font-size="13" fill="#3A4252" font-weight="bold" text-anchor="start">Lead → Booking Funnel</text>
+<line x1="256" y1="276" x2="828.0" y2="276" stroke="#EDEFF3" stroke-width="1"/>
+<text x="272" y="312" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="normal" text-anchor="start">Leads</text>
+<rect x="366" y="300" width="422.0" height="22" rx="4" fill="#2E5496"/>
+<text x="272" y="350" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="normal" text-anchor="start">Qualified</text>
+<rect x="366" y="338" width="261.64" height="22" rx="4" fill="#2E5496"/>
+<text x="272" y="388" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="normal" text-anchor="start">Site Visits</text>
+<rect x="366" y="376" width="168.8" height="22" rx="4" fill="#2E5496"/>
+<text x="272" y="426" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="normal" text-anchor="start">Negotiation</text>
+<rect x="366" y="414" width="92.84" height="22" rx="4" fill="#2E5496"/>
+<text x="272" y="464" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="normal" text-anchor="start">Booked</text>
+<rect x="366" y="452" width="50.64" height="22" rx="4" fill="#1F3864"/>
+<rect x="844.0" y="240" width="572.0" height="250" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="860.0" y="264" font-family="Arial" font-size="13" fill="#3A4252" font-weight="bold" text-anchor="start">Bookings by Project</text>
+<line x1="844.0" y1="276" x2="1416.0" y2="276" stroke="#EDEFF3" stroke-width="1"/>
+<text x="860.0" y="312" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="normal" text-anchor="start">Antara</text>
+<rect x="978.0" y="300" width="281.6" height="22" rx="4" fill="#1F3864"/>
+<text x="860.0" y="352" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="normal" text-anchor="start">Avirat</text>
+<rect x="978.0" y="340" width="211.2" height="22" rx="4" fill="#1F3864"/>
+<text x="860.0" y="392" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="normal" text-anchor="start">Dream Homes 2</text>
+<rect x="978.0" y="380" width="123.19999999999999" height="22" rx="4" fill="#1F3864"/>
+<text x="860.0" y="432" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="normal" text-anchor="start">Singar City</text>
+<rect x="978.0" y="420" width="176.0" height="22" rx="4" fill="#1F3864"/>
+<rect x="256" y="506" width="1160" height="250" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="272" y="530" font-family="Arial" font-size="13" fill="#3A4252" font-weight="bold" text-anchor="start">Agent Leaderboard  ·  Target vs Actual</text>
+<line x1="256" y1="542" x2="1416" y2="542" stroke="#EDEFF3" stroke-width="1"/>
+<rect x="272" y="556" width="1128" height="164" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<rect x="272" y="556" width="1128" height="28" rx="8" fill="#F4F6F9" stroke="#D2D7DF" stroke-width="1"/>
+<text x="286" y="575" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Agent</text>
+<text x="583.2972972972973" y="575" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Calls</text>
+<text x="731.9459459459459" y="575" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Site Visits</text>
+<text x="880.5945945945946" y="575" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Bookings</text>
+<text x="1029.2432432432431" y="575" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Value</text>
+<text x="1237.3513513513512" y="575" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Target %</text>
+<rect x="286" y="599" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="583.2972972972973" y="599" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="731.9459459459459" y="599" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="880.5945945945946" y="599" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="1029.2432432432431" y="599" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="1237.3513513513512" y="599" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<line x1="272" y1="618" x2="1400" y2="618" stroke="#EDEFF3" stroke-width="1"/>
+<rect x="286" y="633" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="583.2972972972973" y="633" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="731.9459459459459" y="633" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="880.5945945945946" y="633" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="1029.2432432432431" y="633" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="1237.3513513513512" y="633" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<line x1="272" y1="652" x2="1400" y2="652" stroke="#EDEFF3" stroke-width="1"/>
+<rect x="286" y="667" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="583.2972972972973" y="667" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="731.9459459459459" y="667" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="880.5945945945946" y="667" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="1029.2432432432431" y="667" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="1237.3513513513512" y="667" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<line x1="272" y1="686" x2="1400" y2="686" stroke="#EDEFF3" stroke-width="1"/>
+<rect x="286" y="701" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="583.2972972972973" y="701" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="731.9459459459459" y="701" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="880.5945945945946" y="701" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="1029.2432432432431" y="701" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<rect x="1237.3513513513512" y="701" width="40" height="8" rx="4.0" fill="#DCE1E8"/>
+<text x="272" y="738" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="normal" text-anchor="start">Rows 1–4 of ... </text>
+<rect x="1250" y="722" width="150" height="26" rx="6" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="1262" y="739" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">&lt;  1  2  3  ...  &gt;</text>
+</svg>

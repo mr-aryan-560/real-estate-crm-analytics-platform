@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="820" viewBox="0 0 390 820" font-family="Arial">
+<rect x="0" y="0" width="390" height="820" fill="#FFFFFF"/>
+<rect x="0" y="0" width="390" height="52" rx="0" fill="#1F3864"/>
+<text x="16" y="33" font-family="Arial" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="start">=   Settings</text>
+<circle cx="362" cy="26" r="13" fill="#33508A"/>
+<rect x="16" y="64" width="358" height="52" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="32" y="95" font-family="Arial" font-size="12" fill="#3A4252" font-weight="normal" text-anchor="start">Profile</text>
+<text x="354" y="95" font-family="Arial" font-size="16" fill="#8A93A2" font-weight="normal" text-anchor="end">&gt;</text>
+<rect x="16" y="124" width="358" height="52" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="32" y="155" font-family="Arial" font-size="12" fill="#3A4252" font-weight="normal" text-anchor="start">Users &amp; Roles</text>
+<text x="354" y="155" font-family="Arial" font-size="16" fill="#8A93A2" font-weight="normal" text-anchor="end">&gt;</text>
+<rect x="16" y="184" width="358" height="52" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="32" y="215" font-family="Arial" font-size="12" fill="#3A4252" font-weight="normal" text-anchor="start">Projects &amp; Inventory</text>
+<text x="354" y="215" font-family="Arial" font-size="16" fill="#8A93A2" font-weight="normal" text-anchor="end">&gt;</text>
+<rect x="16" y="244" width="358" height="52" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="32" y="275" font-family="Arial" font-size="12" fill="#3A4252" font-weight="normal" text-anchor="start">Picklists</text>
+<text x="354" y="275" font-family="Arial" font-size="16" fill="#8A93A2" font-weight="normal" text-anchor="end">&gt;</text>
+<rect x="16" y="304" width="358" height="52" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="32" y="335" font-family="Arial" font-size="12" fill="#3A4252" font-weight="normal" text-anchor="start">Incentive Plans</text>
+<text x="354" y="335" font-family="Arial" font-size="16" fill="#8A93A2" font-weight="normal" text-anchor="end">&gt;</text>
+<rect x="16" y="364" width="358" height="52" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="32" y="395" font-family="Arial" font-size="12" fill="#3A4252" font-weight="normal" text-anchor="start">Document Checklists</text>
+<text x="354" y="395" font-family="Arial" font-size="16" fill="#8A93A2" font-weight="normal" text-anchor="end">&gt;</text>
+<rect x="16" y="424" width="358" height="52" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="32" y="455" font-family="Arial" font-size="12" fill="#3A4252" font-weight="normal" text-anchor="start">Integrations</text>
+<text x="354" y="455" font-family="Arial" font-size="16" fill="#8A93A2" font-weight="normal" text-anchor="end">&gt;</text>
+<rect x="16" y="484" width="358" height="52" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="32" y="515" font-family="Arial" font-size="12" fill="#3A4252" font-weight="normal" text-anchor="start">Notifications &amp; SLA</text>
+<text x="354" y="515" font-family="Arial" font-size="16" fill="#8A93A2" font-weight="normal" text-anchor="end">&gt;</text>
+<rect x="0" y="760" width="390" height="60" rx="0" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<rect x="28.0" y="770" width="22" height="18" rx="4" fill="none" stroke="#2E5496" stroke-width="1"/>
+<text x="39.0" y="808" font-family="Arial" font-size="9" fill="#2E5496" font-weight="normal" text-anchor="middle">Home</text>
+<rect x="106.0" y="770" width="22" height="18" rx="4" fill="none" stroke="#8A93A2" stroke-width="1"/>
+<text x="117.0" y="808" font-family="Arial" font-size="9" fill="#8A93A2" font-weight="normal" text-anchor="middle">Leads</text>
+<rect x="184.0" y="770" width="22" height="18" rx="4" fill="none" stroke="#8A93A2" stroke-width="1"/>
+<text x="195.0" y="808" font-family="Arial" font-size="9" fill="#8A93A2" font-weight="normal" text-anchor="middle">Visits</text>
+<rect x="262.0" y="770" width="22" height="18" rx="4" fill="none" stroke="#8A93A2" stroke-width="1"/>
+<text x="273.0" y="808" font-family="Arial" font-size="9" fill="#8A93A2" font-weight="normal" text-anchor="middle">Money</text>
+<rect x="340.0" y="770" width="22" height="18" rx="4" fill="none" stroke="#8A93A2" stroke-width="1"/>
+<text x="351.0" y="808" font-family="Arial" font-size="9" fill="#8A93A2" font-weight="normal" text-anchor="middle">More</text>
+</svg>

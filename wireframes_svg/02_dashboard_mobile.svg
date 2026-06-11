@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="900" viewBox="0 0 390 900" font-family="Arial">
+<rect x="0" y="0" width="390" height="900" fill="#FFFFFF"/>
+<rect x="0" y="0" width="390" height="52" rx="0" fill="#1F3864"/>
+<text x="16" y="33" font-family="Arial" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="start">=   Dashboard</text>
+<circle cx="362" cy="26" r="13" fill="#33508A"/>
+<rect x="16" y="64" width="358" height="34" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="28" y="86" font-family="Arial" font-size="11" fill="#3A4252" font-weight="normal" text-anchor="start">Project: All   ·   This Month  v</text>
+<rect x="16.0" y="110" width="175.0" height="60" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<rect x="16.0" y="110" width="4" height="60" rx="0" fill="#1F3864"/>
+<text x="28.0" y="134" font-family="Arial" font-size="9" fill="#8A93A2" font-weight="bold" text-anchor="start">LEADS</text>
+<text x="28.0" y="156" font-family="Arial" font-size="17" fill="#3A4252" font-weight="bold" text-anchor="start">520</text>
+<rect x="199.0" y="110" width="175.0" height="60" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<rect x="199.0" y="110" width="4" height="60" rx="0" fill="#2E7D32"/>
+<text x="211.0" y="134" font-family="Arial" font-size="9" fill="#8A93A2" font-weight="bold" text-anchor="start">CPL</text>
+<text x="211.0" y="156" font-family="Arial" font-size="17" fill="#3A4252" font-weight="bold" text-anchor="start">Rs 1,180</text>
+<rect x="16.0" y="180" width="175.0" height="60" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<rect x="16.0" y="180" width="4" height="60" rx="0" fill="#2E5496"/>
+<text x="28.0" y="204" font-family="Arial" font-size="9" fill="#8A93A2" font-weight="bold" text-anchor="start">SITE VISITS</text>
+<text x="28.0" y="226" font-family="Arial" font-size="17" fill="#3A4252" font-weight="bold" text-anchor="start">67</text>
+<rect x="199.0" y="180" width="175.0" height="60" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<rect x="199.0" y="180" width="4" height="60" rx="0" fill="#B8860B"/>
+<text x="211.0" y="204" font-family="Arial" font-size="9" fill="#8A93A2" font-weight="bold" text-anchor="start">BOOKINGS</text>
+<text x="211.0" y="226" font-family="Arial" font-size="17" fill="#3A4252" font-weight="bold" text-anchor="start">18</text>
+<rect x="16.0" y="250" width="175.0" height="60" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<rect x="16.0" y="250" width="4" height="60" rx="0" fill="#1F3864"/>
+<text x="28.0" y="274" font-family="Arial" font-size="9" fill="#8A93A2" font-weight="bold" text-anchor="start">VALUE</text>
+<text x="28.0" y="296" font-family="Arial" font-size="17" fill="#3A4252" font-weight="bold" text-anchor="start">Rs 7.9Cr</text>
+<rect x="199.0" y="250" width="175.0" height="60" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<rect x="199.0" y="250" width="4" height="60" rx="0" fill="#C0392B"/>
+<text x="211.0" y="274" font-family="Arial" font-size="9" fill="#8A93A2" font-weight="bold" text-anchor="start">COLLECTION</text>
+<text x="211.0" y="296" font-family="Arial" font-size="17" fill="#3A4252" font-weight="bold" text-anchor="start">78%</text>
+<rect x="16" y="326" width="358" height="150" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="28" y="350" font-family="Arial" font-size="12" fill="#3A4252" font-weight="bold" text-anchor="start">Lead → Booking Funnel</text>
+<rect x="28" y="364" width="318" height="14" rx="3" fill="#2E5496"/>
+<rect x="28" y="384" width="197.16" height="14" rx="3" fill="#2E5496"/>
+<rect x="28" y="404" width="127.2" height="14" rx="3" fill="#2E5496"/>
+<rect x="28" y="424" width="69.96" height="14" rx="3" fill="#2E5496"/>
+<rect x="28" y="444" width="38.16" height="14" rx="3" fill="#2E5496"/>
+<rect x="0" y="840" width="390" height="60" rx="0" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<rect x="28.0" y="850" width="22" height="18" rx="4" fill="none" stroke="#2E5496" stroke-width="1"/>
+<text x="39.0" y="888" font-family="Arial" font-size="9" fill="#2E5496" font-weight="normal" text-anchor="middle">Home</text>
+<rect x="106.0" y="850" width="22" height="18" rx="4" fill="none" stroke="#8A93A2" stroke-width="1"/>
+<text x="117.0" y="888" font-family="Arial" font-size="9" fill="#8A93A2" font-weight="normal" text-anchor="middle">Leads</text>
+<rect x="184.0" y="850" width="22" height="18" rx="4" fill="none" stroke="#8A93A2" stroke-width="1"/>
+<text x="195.0" y="888" font-family="Arial" font-size="9" fill="#8A93A2" font-weight="normal" text-anchor="middle">Visits</text>
+<rect x="262.0" y="850" width="22" height="18" rx="4" fill="none" stroke="#8A93A2" stroke-width="1"/>
+<text x="273.0" y="888" font-family="Arial" font-size="9" fill="#8A93A2" font-weight="normal" text-anchor="middle">Money</text>
+<rect x="340.0" y="850" width="22" height="18" rx="4" fill="none" stroke="#8A93A2" stroke-width="1"/>
+<text x="351.0" y="888" font-family="Arial" font-size="9" fill="#8A93A2" font-weight="normal" text-anchor="middle">More</text>
+</svg>

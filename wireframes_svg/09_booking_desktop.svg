@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" font-family="Arial">
+<rect x="0" y="0" width="1440" height="920" fill="#FFFFFF"/>
+<rect x="0" y="0" width="232" height="920" rx="0" fill="#1F3864"/>
+<text x="24" y="38" font-family="Arial" font-size="16" fill="#FFFFFF" font-weight="bold" text-anchor="start">RealEstate CRM</text>
+<line x1="16" y1="56" x2="216" y2="56" stroke="#3A5285" stroke-width="1"/>
+<text x="28" y="88" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Dashboard</text>
+<text x="28" y="128" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Leads</text>
+<text x="28" y="168" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Follow-Up</text>
+<text x="28" y="208" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Site Visit</text>
+<text x="28" y="248" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Inventory</text>
+<text x="28" y="288" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Reservation</text>
+<rect x="12" y="306" width="208" height="34" rx="6" fill="#33508A"/>
+<text x="28" y="328" font-family="Arial" font-size="13" fill="#FFFFFF" font-weight="bold" text-anchor="start">Booking</text>
+<text x="28" y="368" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Customer 360</text>
+<text x="28" y="408" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Collections</text>
+<text x="28" y="448" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Channel Partner</text>
+<text x="28" y="488" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Reports</text>
+<text x="28" y="528" font-family="Arial" font-size="13" fill="#C7D2E6" font-weight="normal" text-anchor="start">Settings</text>
+<rect x="232" y="0" width="1208" height="56" rx="0" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="256" y="35" font-family="Arial" font-size="18" fill="#3A4252" font-weight="bold" text-anchor="start">New Booking</text>
+<rect x="1140" y="12" width="180" height="32" rx="16" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="1152" y="33" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="start">Search...</text>
+<circle cx="1350" cy="28" r="16" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="1376" y="33" font-family="Arial" font-size="12" fill="#3A4252" font-weight="normal" text-anchor="start">Nishant v</text>
+<rect x="256" y="80" width="755.0400000000001" height="560" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="272" y="104" font-family="Arial" font-size="13" fill="#3A4252" font-weight="bold" text-anchor="start">Booking Details</text>
+<line x1="256" y1="116" x2="1011.0400000000001" y2="116" stroke="#EDEFF3" stroke-width="1"/>
+<text x="272" y="130" font-family="Arial" font-size="13" fill="#3A4252" font-weight="bold" text-anchor="start">Unit Selection</text>
+<text x="272.0" y="162" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Project *</text>
+<rect x="272.0" y="168" width="349.52000000000004" height="32" rx="6" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="282.0" y="189" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="start">v</text>
+<text x="645.52" y="162" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Unit (Available only) *</text>
+<rect x="645.52" y="168" width="349.52000000000004" height="32" rx="6" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="655.52" y="189" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="start"></text>
+<text x="272" y="222" font-family="Arial" font-size="13" fill="#3A4252" font-weight="bold" text-anchor="start">Customer</text>
+<text x="272.0" y="254" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Customer / Lead *</text>
+<rect x="272.0" y="260" width="349.52000000000004" height="32" rx="6" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="282.0" y="281" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="start"></text>
+<text x="645.52" y="254" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Booking Date *</text>
+<rect x="645.52" y="260" width="349.52000000000004" height="32" rx="6" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="655.52" y="281" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="start"></text>
+<text x="272.0" y="318" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Payment Plan</text>
+<rect x="272.0" y="324" width="349.52000000000004" height="32" rx="6" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="282.0" y="345" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="start">v</text>
+<text x="272" y="378" font-family="Arial" font-size="13" fill="#3A4252" font-weight="bold" text-anchor="start">Pricing &amp; Credit</text>
+<text x="272.0" y="410" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Booking Amount *</text>
+<rect x="272.0" y="416" width="349.52000000000004" height="32" rx="6" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="282.0" y="437" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="start"></text>
+<text x="645.52" y="410" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Agreement Value *</text>
+<rect x="645.52" y="416" width="349.52000000000004" height="32" rx="6" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="655.52" y="437" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="start"></text>
+<text x="272.0" y="474" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Discount</text>
+<rect x="272.0" y="480" width="349.52000000000004" height="32" rx="6" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="282.0" y="501" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="start"></text>
+<text x="645.52" y="474" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Sales Agent *</text>
+<rect x="645.52" y="480" width="349.52000000000004" height="32" rx="6" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="655.52" y="501" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="start">v</text>
+<text x="272.0" y="538" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="bold" text-anchor="start">Channel Partner</text>
+<rect x="272.0" y="544" width="349.52000000000004" height="32" rx="6" fill="#EEF1F5" stroke="#D2D7DF" stroke-width="1"/>
+<text x="282.0" y="565" font-family="Arial" font-size="12" fill="#8A93A2" font-weight="normal" text-anchor="start">v</text>
+<rect x="1027.04" y="80" width="388.96000000000004" height="560" rx="8" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="1043.04" y="104" font-family="Arial" font-size="13" fill="#3A4252" font-weight="bold" text-anchor="start">Summary</text>
+<line x1="1027.04" y1="116" x2="1416.0" y2="116" stroke="#EDEFF3" stroke-width="1"/>
+<text x="1043.04" y="138" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="normal" text-anchor="start">Unit</text>
+<text x="1400.0" y="138" font-family="Arial" font-size="12" fill="#3A4252" font-weight="bold" text-anchor="end">ANT-A-1203 · 2BHK</text>
+<text x="1043.04" y="172" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="normal" text-anchor="start">Carpet</text>
+<text x="1400.0" y="172" font-family="Arial" font-size="12" fill="#3A4252" font-weight="bold" text-anchor="end">645 sqft</text>
+<text x="1043.04" y="206" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="normal" text-anchor="start">List Price</text>
+<text x="1400.0" y="206" font-family="Arial" font-size="12" fill="#3A4252" font-weight="bold" text-anchor="end">Rs 46,50,000</text>
+<text x="1043.04" y="240" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="normal" text-anchor="start">Discount</text>
+<text x="1400.0" y="240" font-family="Arial" font-size="12" fill="#3A4252" font-weight="bold" text-anchor="end">Rs 50,000</text>
+<text x="1043.04" y="274" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="normal" text-anchor="start">Agreement Value</text>
+<text x="1400.0" y="274" font-family="Arial" font-size="12" fill="#3A4252" font-weight="bold" text-anchor="end">Rs 46,00,000</text>
+<text x="1043.04" y="308" font-family="Arial" font-size="11" fill="#8A93A2" font-weight="normal" text-anchor="start">Booking Amt (10%)</text>
+<text x="1400.0" y="308" font-family="Arial" font-size="12" fill="#3A4252" font-weight="bold" text-anchor="end">Rs 4,60,000</text>
+<line x1="1035.04" y1="334" x2="1400.0" y2="334" stroke="#D2D7DF" stroke-width="1"/>
+<rect x="1043.04" y="354" width="356.96000000000004" height="42" rx="6" fill="#1F3864"/>
+<text x="1221.52" y="381" font-family="Arial" font-size="13" fill="#FFFFFF" font-weight="bold" text-anchor="middle">Create Booking</text>
+<rect x="1043.04" y="408" width="356.96000000000004" height="38" rx="6" fill="#FFFFFF" stroke="#D2D7DF" stroke-width="1"/>
+<text x="1221.52" y="432" font-family="Arial" font-size="12" fill="#3A4252" font-weight="bold" text-anchor="middle">Save as Draft</text>
+<text x="1043.04" y="482" font-family="Arial" font-size="10" fill="#8A93A2" font-weight="normal" text-anchor="start">On create: unit → Booked,</text>
+<text x="1043.04" y="498" font-family="Arial" font-size="10" fill="#8A93A2" font-weight="normal" text-anchor="start">payment schedule generated.</text>
+</svg>
